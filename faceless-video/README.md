@@ -1,0 +1,59 @@
+# Générateur de vidéos « faceless » (TikTok / Reels / Shorts)
+
+Crée automatiquement une vidéo verticale 1080×1920 dans le style « actu / mystère » :
+
+- voix off (la vôtre, ou une voix de synthèse pour tester) ;
+- sous-titres de 1 à 3 mots au centre, blanc gras, contour noir, effet « pop » ;
+- un **mot-clé en couleur** dans chaque sous-titre (vert fluo par défaut) ;
+- changement de plan toutes les ~3 s, calé sur le début d'un sous-titre ;
+- zoom lent automatique sur les photos ;
+- logo rond en haut à droite, pseudo discret, musique de fond qui baisse quand la voix parle.
+
+## Prérequis
+
+- `ffmpeg` (avec libass) et Python 3
+- Optionnel : `pip install faster-whisper` pour une synchro mot à mot exacte
+  (le modèle se télécharge depuis huggingface.co au premier lancement).
+  Sans Whisper, le script répartit le texte sur la voix en détectant les silences.
+- Optionnel : `espeak-ng` pour la voix de synthèse de test.
+
+## Utilisation
+
+```bash
+python3 faceless.py \
+  --script script.txt \        # le texte lu (mettez *mot* pour forcer la couleur)
+  --audio voix.mp3 \           # votre voix off (sinon voix de synthèse)
+  --broll clips/ \             # vos vidéos/photos, utilisées dans l'ordre (01_, 02_, …)
+  --logo logo.png \
+  --handle "@moncompte" \
+  --music musique.mp3 \
+  --out video.mp4
+```
+
+Fichiers produits : `video.mp4`, `video.srt` (sous-titres) et `video_timings.json`.
+
+### Corriger un sous-titre mal calé
+
+Ouvrez `video_timings.json`, modifiez `start` / `end` ou le texte d'un mot, mettez
+`"forced": true` sur le mot à colorer, puis relancez avec `--timings video_timings.json`.
+
+### Options utiles
+
+| Option | Effet |
+|---|---|
+| `--color "#FFD400"` | couleur du mot-clé |
+| `--uppercase` | sous-titres en majuscules |
+| `--caption-y 0.65` | descendre les sous-titres (0 = haut, 1 = bas) |
+| `--font-size 80` | taille du texte |
+| `--cut 2.5` | plans plus courts / plus nerveux |
+| `--shuffle` | mélanger l'ordre des plans |
+| `--music-volume 0.25` | volume de la musique |
+| `--whisper-model medium` | synchro plus précise (plus lent) |
+
+## Conseils pour se rapprocher de la référence
+
+1. Script de 150 à 300 mots, une accroche choc dans la première phrase, une question à la fin.
+2. Un plan par idée : préparez ~1 média pour 3 s de voix (40 médias pour 2 min).
+3. Utilisez des images libres de droits (Pexels, Pixabay) ou générées par IA, et votre propre logo.
+
+Police : Montserrat ExtraBold, licence SIL Open Font License (voir `fonts/OFL-LICENSE.txt`).
