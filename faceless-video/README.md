@@ -48,6 +48,7 @@ Placez-les **juste après le mot** au moment duquel ils doivent apparaître :
 | `{boom}` | impact grave + **tremblement de l'image** |
 | `{whoosh}` `{pop}` `{ding}` `{glitch}` `{tick}` | effets sonores intégrés (générés, libres de droits) |
 | `{monson}` | votre fichier `monson.mp3` du dossier `--sfx-dir` |
+| `{img:macron.jpg}` | **avant** une phrase : affiche cette image du dossier `--broll` à partir du mot suivant (`{img:a.jpg,b.jpg}` alterne les deux) |
 
 Automatiquement (désactivable avec `--no-auto-sfx`) : un *whoosh* à chaque changement
 de plan et un *pop* à chaque emoji/sticker. Avec `--auto-emoji`, des emojis sont ajoutés
@@ -59,6 +60,13 @@ selon les mots-clés (ovni 🛸, armée 🪖, argent 💰, secret 🤫…).
 |---|---|
 | `--transition` | `mix` (défaut : alterne les effets), `punch` (zoom d'impact), `flash` (flash blanc), `slide` (glissé), `none` |
 | `--look` | `cinema` (défaut : contraste, vignette, grain), `vif`, `sombre`, `retro`, `none` |
+
+## Synchro exacte avec Whisper
+
+Avec `faster-whisper` et l'accès à huggingface.co, les sous-titres sont calés mot à mot
+sur la voix. Si le téléchargement du modèle échoue derrière un proxy, lancez avec
+`HF_HUB_DISABLE_XET=1`. Sans Whisper, l'alignement se fait phrase par phrase sur les
+pauses de la voix (il faut alors que le texte fourni soit exactement celui qui est lu).
 
 ### Corriger un sous-titre mal calé
 

@@ -128,7 +128,10 @@ def parse_script(text):
         tag = TAG_RE.fullmatch(raw)
         if tag:
             body = tag.group(1)
-            if body.lower().startswith("sticker:"):
+            if body.lower().startswith("img:"):  # image à partir du mot SUIVANT
+                files = [f.strip() for f in body.split(":", 1)[1].split(",") if f.strip()]
+                events.append({"type": "img", "value": files, "word": len(words)})
+            elif body.lower().startswith("sticker:"):
                 events.append({"type": "sticker", "value": body.split(":", 1)[1], "word": anchor})
             else:
                 events.append({"type": "sfx", "value": body.split(":", 1)[-1].lower(), "word": anchor})
@@ -174,15 +177,27 @@ def whisper_words(audio, model_size, language):
         print(f"  Modèle Whisper « {model_size} » indisponible ({type(e).__name__}) "
               "-> synchronisation approximative.")
         return None
-    segments, _ = model.transcribe(audio, language=language, word_timestamps=True, vad_filter=True)
+    import numpy as np
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", audio, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         stdout=subprocess.PIPE).stdout
+    samples = np.frombuffer(pcm, dtype=np.float32)
+    segments, _ = model.transcribe(samples, language=language, word_timestamps=True, vad_filter=True)
     words = []
     for seg in segments:
         for w in seg.words or []:
+            if words and w.word[:1] not in (" ", "") and not w.word.startswith(("«", "\"")):
+                # suite du mot précédent (ex. « l » + « 'Ukraine », « Faut » + « -il »)
+                prev = words[-1]
+                t = w.word.strip()
+                pause = 2.0 if re.search(r"[.!?…]$", t) else (1.0 if re.search(r"[,;:]$", t) else 0.0)
+                prev["text"] += re.sub(r"[\"»).,;:!?…]+$", "", t)
+                prev["end"], prev["pause"] = float(w.end), max(prev["pause"], pause)
+                continue
             t = w.word.strip()
             pause = 2.0 if re.search(r"[.!?…]$", t) else (1.0 if re.search(r"[,;:]$", t) else 0.0)
             t = re.sub(r"^[\"«(]+|[\"»).,;:!?…]+$", "", t)
             if t:
-                words.append({"text": t, "start": w.start, "end": w.end, "forced": False, "pause": pause})
+                words.append({"text": t, "start": float(w.start), "end": float(w.end), "forced": False, "pause": pause})
     return words
 
 
@@ -224,6 +239,95 @@ def approx_align(words, audio):
         b = acc / wsum * speech_len
         w["start"], w["end"] = to_real(a), to_real(b - 1e-3)
     return words
+
+
+def align_dp(words, audio):
+    """Alignement par phrases : chaque ponctuation est calée sur une pause réelle de la voix
+    (programmation dynamique), puis les mots sont répartis à l'intérieur de chaque phrase.
+    Retourne (mots horodatés, coût) — un coût faible = texte et voix concordent bien."""
+    import math
+    total = media_duration(audio)
+    res = subprocess.run(["ffmpeg", "-hide_banner", "-i", audio, "-af", "silencedetect=noise=-32dB:d=0.12",
+                          "-f", "null", "-"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", res.stderr)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", res.stderr)]
+    sil = [(s, e) for s, e in zip(st, en + [total] * (len(st) - len(en)))]
+    t0 = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0
+    t1 = sil[-1][0] if sil and sil[-1][1] >= total - 0.05 else total
+    gaps = [(s, e) for s, e in sil if s > t0 + 0.05 and e < t1 - 0.05]
+
+    # phrases = suites de mots terminées par une ponctuation
+    phrases, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i)
+        if w["pause"] >= 2 or i == len(words) - 1:
+            phrases.append(cur)
+            cur = []
+    wts = [max(2, len(norm(w["text"]))) + 1 for w in words]
+    pch = [sum(wts[i] for i in p) for p in phrases]
+
+    def speech_in(a, b):
+        return (b - a) - sum(max(0, min(e, b) - max(s, a)) for s, e in gaps)
+
+    rate = speech_in(t0, t1) / sum(pch)
+    P, G = len(phrases), len(gaps)
+    INF = float("inf")
+    # cost[p][g] : meilleur coût en finissant la phrase p sur la pause g (g = G -> fin de l'audio)
+    bounds = [(s, e) for s, e in gaps] + [(t1, t1)]
+    cost = [[INF] * (G + 1) for _ in range(P)]
+    back = [[-1] * (G + 1) for _ in range(P)]
+
+    def c(p, a, b, g):
+        d = speech_in(a, b)
+        if d <= 0.05:
+            return INF
+        strong = 1.0
+        gl = bounds[g][1] - bounds[g][0] if g < G else 0.6
+        return math.log(d / (pch[p] * rate)) ** 2 - 0.15 * strong * min(gl, 0.6)
+
+    for g in range(G + 1):
+        cost[0][g] = c(0, t0, bounds[g][0], g)
+    for p in range(1, P):
+        for g in range(p, G + 1):
+            best, arg = INF, -1
+            for h in range(p - 1, g):
+                if cost[p - 1][h] < INF:
+                    v = cost[p - 1][h] + c(p, bounds[h][1], bounds[g][0], g)
+                    if v < best:
+                        best, arg = v, h
+            cost[p][g], back[p][g] = best, arg
+    g, ends = G, []
+    if cost[P - 1][G] == INF:
+        return approx_align(words, audio), INF
+    for p in range(P - 1, -1, -1):
+        ends.append(g)
+        g = back[p][g]
+    ends.reverse()
+    start = t0
+    for p, g in zip(range(P), ends):
+        stop = bounds[g][0]
+        inner = [(s, e) for s, e in gaps if s >= start and e <= stop]
+        segs, cur_t = [], start
+        for s, e in inner:
+            segs.append((cur_t, s))
+            cur_t = e
+        segs.append((cur_t, stop))
+        L = sum(b - a for a, b in segs)
+        tot_w = float(sum(wts[i] for i in phrases[p]))
+
+        def real(x):
+            for a, b in segs:
+                if x <= b - a:
+                    return a + x
+                x -= b - a
+            return segs[-1][1]
+        acc = 0.0
+        for i in phrases[p]:
+            words[i]["start"] = real(acc / tot_w * L)
+            acc += wts[i]
+            words[i]["end"] = real(acc / tot_w * L - 1e-3)
+        start = bounds[g][1]
+    return words, cost[P - 1][G] / P
 
 
 def map_script_to_spoken(script_words, words):
@@ -443,12 +547,25 @@ def auto_emoji_events(chunks, words, min_gap=3.5):
 # --------------------------------------------------------------------------- #
 # Montage des plans (B-roll) + transitions
 # --------------------------------------------------------------------------- #
-def cut_points(chunks, total, cut_len):
+def cut_points(chunks, total, cut_len, forced=()):
+    """Coupe sur le début d'un sous-titre toutes les ~cut_len s, et obligatoirement aux
+    instants `forced` (changements d'image demandés dans le script)."""
+    forced = sorted(t for t in forced if 0.3 < t < total - 0.3)
     cuts, last = [0.0], 0.0
     for c in chunks:
-        if c["start"] - last >= cut_len * 0.85:
+        while forced and forced[0] <= c["start"] + 1e-6:
+            f = forced.pop(0)
+            if f - last > 0.4:
+                cuts.append(f)
+                last = f
+        nxt = forced[0] if forced else total
+        if c["start"] - last >= cut_len * 0.85 and nxt - c["start"] >= cut_len * 0.5:
             cuts.append(c["start"])
             last = c["start"]
+    for f in forced:
+        if f - last > 0.4:
+            cuts.append(f)
+            last = f
     if total - cuts[-1] < cut_len * 0.4 and len(cuts) > 1:
         cuts.pop()
     cuts.append(total)
@@ -482,10 +599,16 @@ def render_segment(src, dur, offset, out, idx, transition):
         return
     ext = os.path.splitext(src)[1].lower()
     if ext in IMAGE_EXT:
-        z = f"1+0.12*on/{frames}" if idx % 2 == 0 else f"1.12-0.12*on/{frames}"
-        vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
-              f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
-              f"setsar=1{trans},format=yuv420p")
+        motion = idx % 4
+        if motion in (1, 3):  # panoramique horizontal lent (montre toute la largeur de la photo)
+            sx = f"(iw-ow)*t/{dur:.3f}" if motion == 1 else f"(iw-ow)*(1-t/{dur:.3f})"
+            vf = (f"scale=-2:{int(H * 1.08)},scale='max(iw\\,{int(W * 1.25)})':-2,"
+                  f"crop={W}:{H}:x='{sx}':y='(ih-oh)/2',setsar=1{trans},format=yuv420p")
+        else:  # zoom avant / arrière (effet Ken Burns)
+            z = f"1+0.12*on/{frames}" if motion == 0 else f"1.12-0.12*on/{frames}"
+            vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+                  f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
+                  f"setsar=1{trans},format=yuv420p")
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", src, "-vf", vf,
              "-frames:v", str(frames), *enc, out])
     else:
@@ -494,16 +617,23 @@ def render_segment(src, dur, offset, out, idx, transition):
              "-vf", vf, "-an", "-frames:v", str(frames), *enc, out])
 
 
-def build_broll(media, segments, tmp, shuffle, transition):
+def build_broll(media, segments, tmp, shuffle, transition, img_plan=()):
     files = list(media)
     if shuffle:
         random.shuffle(files)
+    use_count = {}
     offsets = {f: 0.0 for f in files}
     durs = {f: media_duration(f) for f in files if os.path.splitext(f)[1].lower() in VIDEO_EXT}
     parts = []
     for i, (a, b) in enumerate(segments):
         dur = b - a
         src = files[i % len(files)] if files else None
+        current = [p for t, p in img_plan if t <= a + 0.05]
+        if current:  # image(s) imposée(s) par le script, en alternance
+            lst = current[-1]
+            k = use_count.get(id(lst), 0)
+            use_count[id(lst)] = k + 1
+            src = lst[k % len(lst)]
         off = 0.0
         if src in durs:
             off = offsets[src]
@@ -698,8 +828,21 @@ def main():
                        if os.path.splitext(f)[1].lower() in VIDEO_EXT | IMAGE_EXT)
         if not media:
             print("  aucun média trouvé dans", a.broll, "-> fond animé")
-    segments = cut_points(chunks, total, a.cut)
-    base = build_broll(media, segments, tmp, a.shuffle, a.transition)
+    img_plan = []
+    for ev in events:
+        if ev["type"] == "img":
+            paths = []
+            for f in ev["value"]:
+                p = f if os.path.isabs(f) else os.path.join(a.broll or ".", f)
+                if os.path.exists(p):
+                    paths.append(p)
+                else:
+                    print(f"  image « {f} » introuvable (ignorée)")
+            if paths:
+                img_plan.append((0.0 if ev["word"] == 0 else words[ev["word"]]["start"], paths))
+    img_plan.sort(key=lambda x: x[0])
+    segments = cut_points(chunks, total, a.cut, [t for t, _ in img_plan])
+    base = build_broll(media, segments, tmp, a.shuffle, a.transition, img_plan)
 
     print("4/4  Effets, sous-titres, emojis, stickers, sons")
     overlays = build_overlays(events, words, chunks, a, tmp)

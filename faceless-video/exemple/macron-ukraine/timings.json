@@ -1,0 +1,1122 @@
+[
+ {
+  "text": "Emmanuel",
+  "start": 0.0,
+  "end": 0.4,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Macron",
+  "start": 0.4,
+  "end": 0.76,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "hausse",
+  "start": 0.76,
+  "end": 1.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "le",
+  "start": 1.22,
+  "end": 1.38,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ton",
+  "start": 1.38,
+  "end": 1.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "sur",
+  "start": 1.58,
+  "end": 1.76,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'Ukraine",
+  "start": 1.76,
+  "end": 2.22,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Le",
+  "start": 2.94,
+  "end": 3.16,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "président",
+  "start": 3.16,
+  "end": 3.52,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "français",
+  "start": 3.52,
+  "end": 4.04,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "dénonce",
+  "start": 4.04,
+  "end": 4.56,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ceux",
+  "start": 4.56,
+  "end": 4.84,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "qui",
+  "start": 4.84,
+  "end": 5.02,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "veulent",
+  "start": 5.02,
+  "end": 5.24,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "rationner",
+  "start": 5.24,
+  "end": 5.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 5.82,
+  "end": 5.96,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "moyens",
+  "start": 5.96,
+  "end": 6.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 6.2,
+  "end": 6.4,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'Ukraine",
+  "start": 6.4,
+  "end": 6.88,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 6.88,
+  "end": 7.48,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'obliger",
+  "start": 7.48,
+  "end": 7.98,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 7.98,
+  "end": 8.16,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "une",
+  "start": 8.16,
+  "end": 8.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "paix",
+  "start": 8.3,
+  "end": 8.46,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "injuste",
+  "start": 8.46,
+  "end": 9.04,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Derrière",
+  "start": 9.42,
+  "end": 9.76,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "cette",
+  "start": 9.76,
+  "end": 10.02,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "déclaration",
+  "start": 10.02,
+  "end": 10.54,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "un",
+  "start": 11.4,
+  "end": 11.52,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "débat",
+  "start": 11.52,
+  "end": 11.8,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "majeur",
+  "start": 11.8,
+  "end": 12.32,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Faut-il",
+  "start": 12.88,
+  "end": 13.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "continuer",
+  "start": 13.2,
+  "end": 13.64,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 13.64,
+  "end": 13.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "soutenir",
+  "start": 13.82,
+  "end": 14.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "militairement",
+  "start": 14.3,
+  "end": 15.1,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 15.1,
+  "end": 15.46,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "financièrement",
+  "start": 15.46,
+  "end": 16.1,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Kiev",
+  "start": 16.1,
+  "end": 16.42,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ou",
+  "start": 16.42,
+  "end": 17.1,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "limiter",
+  "start": 17.1,
+  "end": 17.46,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "cette",
+  "start": 17.46,
+  "end": 17.72,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "aide",
+  "start": 17.72,
+  "end": 18.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "pour",
+  "start": 18.0,
+  "end": 18.32,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "favoriser",
+  "start": 18.32,
+  "end": 18.84,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "une",
+  "start": 18.84,
+  "end": 19.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "issue",
+  "start": 19.06,
+  "end": 19.26,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "diplomatique",
+  "start": 19.26,
+  "end": 19.92,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Pour",
+  "start": 20.44,
+  "end": 20.56,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Macron",
+  "start": 20.56,
+  "end": 20.96,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "réduire",
+  "start": 21.52,
+  "end": 21.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 21.82,
+  "end": 21.96,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "moyens",
+  "start": 21.96,
+  "end": 22.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 22.2,
+  "end": 22.4,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "défense",
+  "start": 22.4,
+  "end": 22.72,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ukrainiens",
+  "start": 22.72,
+  "end": 23.42,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "risque",
+  "start": 23.42,
+  "end": 23.98,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 23.98,
+  "end": 24.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "placer",
+  "start": 24.2,
+  "end": 24.5,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "le",
+  "start": 24.5,
+  "end": 24.72,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "pays",
+  "start": 24.72,
+  "end": 24.94,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "en",
+  "start": 24.94,
+  "end": 25.14,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "position",
+  "start": 25.14,
+  "end": 25.44,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 25.44,
+  "end": 25.72,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "faiblesse",
+  "start": 25.72,
+  "end": 26.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "face",
+  "start": 26.22,
+  "end": 26.42,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 26.42,
+  "end": 26.62,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "la",
+  "start": 26.62,
+  "end": 26.76,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Russie",
+  "start": 26.76,
+  "end": 27.16,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Il",
+  "start": 27.16,
+  "end": 27.8,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "estime",
+  "start": 27.8,
+  "end": 28.16,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "qu'une",
+  "start": 28.16,
+  "end": 28.4,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "paix",
+  "start": 28.4,
+  "end": 28.56,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "imposée",
+  "start": 28.56,
+  "end": 29.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "sous",
+  "start": 29.0,
+  "end": 29.14,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "la",
+  "start": 29.14,
+  "end": 29.28,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "contrainte",
+  "start": 29.28,
+  "end": 29.84,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ne",
+  "start": 29.84,
+  "end": 30.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "serait",
+  "start": 30.3,
+  "end": 30.52,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ni",
+  "start": 30.52,
+  "end": 30.72,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "juste",
+  "start": 30.72,
+  "end": 30.96,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ni",
+  "start": 30.96,
+  "end": 31.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "durable",
+  "start": 31.2,
+  "end": 31.6,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Mais",
+  "start": 32.06,
+  "end": 32.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 32.3,
+  "end": 32.46,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "critiques",
+  "start": 32.46,
+  "end": 32.8,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "du",
+  "start": 32.8,
+  "end": 32.94,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "soutien",
+  "start": 32.94,
+  "end": 33.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 33.3,
+  "end": 33.48,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'Ukraine",
+  "start": 33.48,
+  "end": 33.86,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "mettent",
+  "start": 33.86,
+  "end": 34.54,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "en",
+  "start": 34.54,
+  "end": 34.66,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "avant",
+  "start": 34.66,
+  "end": 34.9,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "d'autres",
+  "start": 34.9,
+  "end": 35.18,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "priorités",
+  "start": 35.18,
+  "end": 35.92,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Le",
+  "start": 36.44,
+  "end": 36.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "coût",
+  "start": 36.58,
+  "end": 36.8,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "financier",
+  "start": 36.8,
+  "end": 37.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "pour",
+  "start": 37.3,
+  "end": 37.48,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 37.48,
+  "end": 37.62,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "pays",
+  "start": 37.62,
+  "end": 37.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "européens",
+  "start": 37.82,
+  "end": 38.42,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "le",
+  "start": 38.84,
+  "end": 38.98,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "risque",
+  "start": 38.98,
+  "end": 39.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "d'escalade",
+  "start": 39.2,
+  "end": 39.78,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "militaire",
+  "start": 39.78,
+  "end": 40.38,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 40.38,
+  "end": 40.92,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "la",
+  "start": 40.92,
+  "end": 41.04,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "nécessité",
+  "start": 41.04,
+  "end": 41.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 41.58,
+  "end": 41.72,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "parvenir",
+  "start": 41.72,
+  "end": 42.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 42.2,
+  "end": 42.42,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "des",
+  "start": 42.42,
+  "end": 42.52,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "négociations",
+  "start": 42.52,
+  "end": 43.14,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Les",
+  "start": 43.78,
+  "end": 43.88,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "désaccords",
+  "start": 43.88,
+  "end": 44.38,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "portent",
+  "start": 44.38,
+  "end": 44.7,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "aussi",
+  "start": 44.7,
+  "end": 44.94,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "sur",
+  "start": 44.94,
+  "end": 45.12,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 45.12,
+  "end": 45.26,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "armes",
+  "start": 45.26,
+  "end": 45.52,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "livrées",
+  "start": 45.52,
+  "end": 45.98,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "les",
+  "start": 46.44,
+  "end": 46.54,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "limites",
+  "start": 46.54,
+  "end": 46.92,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 46.92,
+  "end": 47.14,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'engagement",
+  "start": 47.14,
+  "end": 47.56,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "occidental",
+  "start": 47.56,
+  "end": 48.24,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 48.65,
+  "end": 48.9,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 48.9,
+  "end": 49.02,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "conditions",
+  "start": 49.02,
+  "end": 49.42,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "d'un",
+  "start": 49.42,
+  "end": 49.66,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "éventuel",
+  "start": 49.66,
+  "end": 50.16,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "cessez-le-feu",
+  "start": 50.16,
+  "end": 50.84,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Une",
+  "start": 51.3,
+  "end": 51.44,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "chose",
+  "start": 51.44,
+  "end": 51.74,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "est",
+  "start": 51.74,
+  "end": 51.88,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "certaine",
+  "start": 51.88,
+  "end": 52.54,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Derrière",
+  "start": 52.8,
+  "end": 53.14,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 53.14,
+  "end": 53.32,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "déclarations",
+  "start": 53.32,
+  "end": 53.86,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "politiques",
+  "start": 53.86,
+  "end": 54.4,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "l'enjeu",
+  "start": 54.96,
+  "end": 55.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "dépasse",
+  "start": 55.2,
+  "end": 55.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "largement",
+  "start": 55.58,
+  "end": 56.08,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "la",
+  "start": 56.08,
+  "end": 56.24,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "France",
+  "start": 56.24,
+  "end": 56.5,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Comment",
+  "start": 56.5,
+  "end": 57.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "garantir",
+  "start": 57.3,
+  "end": 57.94,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "une",
+  "start": 57.94,
+  "end": 58.1,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "paix",
+  "start": 58.1,
+  "end": 58.32,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "durable",
+  "start": 58.32,
+  "end": 58.82,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "sans",
+  "start": 59.06,
+  "end": 59.24,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "priver",
+  "start": 59.24,
+  "end": 59.6,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'Ukraine",
+  "start": 59.6,
+  "end": 60.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "des",
+  "start": 60.0,
+  "end": 60.16,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "moyens",
+  "start": 60.16,
+  "end": 60.38,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 60.38,
+  "end": 60.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "défendre",
+  "start": 60.58,
+  "end": 61.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "sa",
+  "start": 61.06,
+  "end": 61.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "souveraineté",
+  "start": 61.2,
+  "end": 61.8,
+  "forced": false,
+  "pause": 2.0
+ }
+]
