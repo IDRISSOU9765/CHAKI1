@@ -5,7 +5,14 @@ Générateur de vidéos verticales « faceless » (style TikTok / Reels / Shorts
 Entrées : un texte (script), une voix off (ou voix de synthèse), un dossier
 d'images/vidéos (B-roll), un logo optionnel et une musique optionnelle.
 Sortie  : un MP4 1080x1920 avec sous-titres mot à mot, mot-clé en couleur,
-          changement de plan toutes les ~3 s, logo rond en haut à droite.
+          changement de plan toutes les ~3 s, logo rond en haut à droite,
+          effets visuels, effets sonores, emojis et stickers.
+
+Dans le script, juste APRÈS un mot :
+    🛸                  -> emoji animé quand ce mot est prononcé
+    {boom} {whoosh} {pop} {ding} {glitch}  -> effet sonore (ou le nom d'un fichier de --sfx-dir)
+    {sticker:alien.png} -> sticker (fichier de --stickers)
+    *mot*               -> force la couleur sur ce mot
 
 Exemple :
     python3 faceless.py --script script.txt --audio voix.mp3 \
@@ -26,10 +33,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS_DIR = os.path.join(HERE, "fonts")
 FONT_FILE = os.path.join(FONTS_DIR, "Montserrat_800ExtraBold.ttf")
 FONT_NAME = "Montserrat ExtraBold"
+EMOJI_FONTS = ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+               "/System/Library/Fonts/Apple Color Emoji.ttc"]
 
 W, H, FPS = 1080, 1920, 30
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi"}
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+STICKER_EXT = {".png", ".webp", ".gif"}
+AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
 
 STOPWORDS = set("""
 le la les un une des de du d l au aux et ou mais donc or ni car que qu qui quoi
@@ -43,17 +54,40 @@ très trop peu beaucoup chaque autre autres après avant pendant depuis selon
 the a an of to and or in on at is are was were be it this that for with
 """.split())
 
+# Emojis ajoutés automatiquement (--auto-emoji) quand le mot-clé commence par…
+AUTO_EMOJI = [
+    ("ovni", "🛸"), ("soucoupe", "🛸"), ("extraterrestre", "👽"), ("alien", "👽"),
+    ("armée", "🪖"), ("militaire", "🪖"), ("soldat", "🪖"), ("avion", "✈️"), ("pilote", "✈️"),
+    ("argent", "💰"), ("million", "💰"), ("milliard", "💰"), ("euro", "💶"), ("dollar", "💵"),
+    ("mort", "💀"), ("tué", "💀"), ("feu", "🔥"), ("incendie", "🔥"), ("police", "🚔"),
+    ("secret", "🤫"), ("choc", "😱"), ("choquant", "😱"), ("incroyable", "🤯"), ("mystère", "❓"),
+    ("mystérieu", "❓"), ("peur", "😨"), ("terre", "🌍"), ("planète", "🌍"), ("monde", "🌍"),
+    ("espace", "🚀"), ("astronaute", "🧑‍🚀"), ("nasa", "🚀"), ("fusée", "🚀"), ("océan", "🌊"),
+    ("mer", "🌊"), ("téléphone", "📱"), ("vidéo", "🎥"), ("film", "🎥"), ("record", "🏆"),
+    ("amour", "❤️"), ("football", "⚽"), ("danger", "⚠️"), ("alerte", "🚨"), ("urgence", "🚨"),
+    ("guerre", "💥"), ("explosion", "💥"), ("bombe", "💣"), ("eau", "💧"), ("heure", "⏰"),
+    ("nuit", "🌙"), ("soleil", "☀️"), ("pluie", "🌧️"), ("enfant", "👶"), ("hôpital", "🏥"),
+    ("médecin", "🩺"), ("robot", "🤖"), ("intelligence", "🤖"), ("idée", "💡"),
+    ("commentaire", "💬"), ("question", "❓"), ("vrai", "✅"), ("faux", "❌"),
+    ("président", "🏛️"), ("gouvernement", "🏛️"), ("france", "🇫🇷"), ("lumi", "💡"),
+    ("drone", "🛰️"), ("satellite", "🛰️"), ("caméra", "📸"), ("photo", "📸"), ("filmé", "🎥"),
+]
+
+EMOJI_RE = re.compile(
+    "(?:[\U0001F1E6-\U0001F1FF]{2})|"
+    "(?:[\U0001F300-\U0001FAFF☀-➿⬀-⯿⌀-⏿←-⇿]"
+    "[️\U0001F3FB-\U0001F3FF]?(?:‍[\U0001F300-\U0001FAFF☀-➿][️]?)*)")
+TAG_RE = re.compile(r"\{([^{}]+)\}")
+
 
 # --------------------------------------------------------------------------- #
 # Utilitaires
 # --------------------------------------------------------------------------- #
-def run(cmd, quiet=True):
+def run(cmd):
     res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     if res.returncode != 0:
-        sys.stderr.write("\nCommande échouée : " + " ".join(cmd) + "\n" + res.stderr[-3000:] + "\n")
+        sys.stderr.write("\nCommande échouée : " + " ".join(cmd)[:2000] + "\n" + res.stderr[-3000:] + "\n")
         sys.exit(1)
-    if not quiet:
-        print(res.stdout)
     return res
 
 
@@ -69,8 +103,7 @@ def media_duration(path):
 
 def hex_to_ass(color):
     c = color.lstrip("#")
-    r, g, b = c[0:2], c[2:4], c[4:6]
-    return f"&H00{b}{g}{r}&".upper()
+    return f"&H00{c[4:6]}{c[2:4]}{c[0:2]}&".upper()
 
 
 def norm(word):
@@ -78,41 +111,58 @@ def norm(word):
     return re.sub(r"[^\w']", "", w)
 
 
+def core(word):
+    return norm(word).split("'")[-1]
+
+
 # --------------------------------------------------------------------------- #
-# Script : lecture des mots (et des mots-clés marqués *comme ça*)
+# Script : mots, mots-clés forcés, emojis, effets sonores, stickers
 # --------------------------------------------------------------------------- #
 def parse_script(text):
-    """Retourne une liste de dicts {text, forced, pause} à partir du script."""
-    words = []
+    """Retourne (mots, événements). Chaque événement est rattaché au mot qui le précède."""
+    words, events = [], []
+    text = TAG_RE.sub(lambda m: " {" + m.group(1).strip().replace(" ", "") + "} ", text)
+    text = EMOJI_RE.sub(lambda m: " " + m.group(0) + " ", text)
     for raw in text.split():
-        forced = False
-        if "*" in raw:
-            forced = True
-            raw = raw.replace("*", "")
-        pause = 0.0
-        if re.search(r"[.!?…]+[\"»)]*$", raw):
-            pause = 2.0
-        elif re.search(r"[,;:]+[\"»)]*$", raw):
-            pause = 1.0
+        anchor = max(0, len(words) - 1)
+        tag = TAG_RE.fullmatch(raw)
+        if tag:
+            body = tag.group(1)
+            if body.lower().startswith("sticker:"):
+                events.append({"type": "sticker", "value": body.split(":", 1)[1], "word": anchor})
+            else:
+                events.append({"type": "sfx", "value": body.split(":", 1)[-1].lower(), "word": anchor})
+            continue
+        if EMOJI_RE.fullmatch(raw):
+            events.append({"type": "emoji", "value": raw, "word": anchor})
+            continue
+        forced = "*" in raw
+        raw = raw.replace("*", "")
+        pause = 2.0 if re.search(r"[.!?…]+[\"»)]*$", raw) else (1.0 if re.search(r"[,;:]+[\"»)]*$", raw) else 0.0)
         display = re.sub(r"^[\"«(]+|[\"»).,;:!?…]+$", "", raw)
         if display:
             words.append({"text": display, "forced": forced, "pause": pause})
-    return words
+        elif pause and words:
+            words[-1]["pause"] = max(words[-1]["pause"], pause)
+    return words, events
+
+
+def spoken_text(text):
+    """Texte à faire lire par la voix de synthèse (sans emojis ni balises)."""
+    return EMOJI_RE.sub(" ", TAG_RE.sub(" ", text)).replace("*", "")
 
 
 # --------------------------------------------------------------------------- #
 # Voix
 # --------------------------------------------------------------------------- #
 def tts_espeak(text, out_wav, voice="fr", speed=165):
-    clean = text.replace("*", "")
-    run(["espeak-ng", "-v", voice, "-s", str(speed), "-w", out_wav, clean])
+    run(["espeak-ng", "-v", voice, "-s", str(speed), "-w", out_wav, spoken_text(text)])
 
 
 # --------------------------------------------------------------------------- #
 # Synchronisation mot à mot
 # --------------------------------------------------------------------------- #
 def whisper_words(audio, model_size, language):
-    """Horodatage mot à mot par faster-whisper. Retourne None si indisponible."""
     try:
         from faster_whisper import WhisperModel
     except ImportError:
@@ -120,7 +170,7 @@ def whisper_words(audio, model_size, language):
         return None
     try:
         model = WhisperModel(model_size, device="cpu", compute_type="int8")
-    except Exception as e:  # modèle non téléchargeable (réseau bloqué, etc.)
+    except Exception as e:
         print(f"  Modèle Whisper « {model_size} » indisponible ({type(e).__name__}) "
               "-> synchronisation approximative.")
         return None
@@ -132,16 +182,13 @@ def whisper_words(audio, model_size, language):
             pause = 2.0 if re.search(r"[.!?…]$", t) else (1.0 if re.search(r"[,;:]$", t) else 0.0)
             t = re.sub(r"^[\"«(]+|[\"»).,;:!?…]+$", "", t)
             if t:
-                words.append({"text": t, "start": w.start, "end": w.end,
-                              "forced": False, "pause": pause})
+                words.append({"text": t, "start": w.start, "end": w.end, "forced": False, "pause": pause})
     return words
 
 
 def speech_intervals(audio, total):
-    """Intervalles de parole détectés par silencedetect (ffmpeg)."""
     res = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-i", audio, "-af",
-         "silencedetect=noise=-35dB:d=0.18", "-f", "null", "-"],
+        ["ffmpeg", "-hide_banner", "-i", audio, "-af", "silencedetect=noise=-35dB:d=0.18", "-f", "null", "-"],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", res.stderr)]
     ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", res.stderr)]
@@ -157,14 +204,13 @@ def speech_intervals(audio, total):
 
 
 def approx_align(words, audio):
-    """Répartit les mots sur les zones de parole, proportionnellement à leur longueur."""
     total = media_duration(audio)
     speech = speech_intervals(audio, total)
     speech_len = sum(e - s for s, e in speech)
     weights = [max(2, len(norm(w["text"]))) + 1 for w in words]
     wsum = float(sum(weights))
 
-    def to_real(t):  # temps "parole seule" -> temps réel
+    def to_real(t):
         for s, e in speech:
             if t <= (e - s):
                 return s + t
@@ -180,20 +226,30 @@ def approx_align(words, audio):
     return words
 
 
-def apply_forced_keywords(words, script_words):
-    forced = {norm(w["text"]) for w in script_words if w["forced"]}
-    for w in words:
-        if norm(w["text"]) in forced:
-            w["forced"] = True
-    return words
+def map_script_to_spoken(script_words, words):
+    """Index mot du script -> index mot reconnu (appariement séquentiel tolérant)."""
+    mapping, j = {}, 0
+    for i, sw in enumerate(script_words):
+        target = norm(sw["text"])
+        for k in range(j, min(j + 6, len(words))):
+            if norm(words[k]["text"]) == target:
+                j = k
+                break
+        else:
+            j = min(len(words) - 1, round(i * len(words) / max(1, len(script_words))))
+        mapping[i] = j
+        if sw["forced"]:
+            words[j]["forced"] = True
+    return mapping
 
 
 # --------------------------------------------------------------------------- #
-# Découpage en sous-titres de 1 à 3 mots + choix du mot-clé
+# Sous-titres
 # --------------------------------------------------------------------------- #
 def make_chunks(words, max_words=3, max_chars=18):
     chunks, cur = [], []
     for i, w in enumerate(words):
+        w["i"] = i
         if cur:
             text_len = len(" ".join(x["text"] for x in cur + [w]))
             gap = w["start"] - cur[-1]["end"]
@@ -203,7 +259,6 @@ def make_chunks(words, max_words=3, max_chars=18):
         cur.append(w)
     if cur:
         chunks.append(cur)
-
     out = []
     for i, c in enumerate(chunks):
         start = c[0]["start"]
@@ -211,23 +266,17 @@ def make_chunks(words, max_words=3, max_chars=18):
         end = min(nxt, c[-1]["end"] + 0.6)
         idx = [k for k, w in enumerate(c) if w["forced"]]
         if not idx:
-            cands = [(len(norm(w["text"])), k) for k, w in enumerate(c)
-                     if norm(w["text"]).split("'")[-1] not in STOPWORDS
-                     and len(norm(w["text"]).split("'")[-1]) >= 4]
+            cands = [(len(core(w["text"])), k) for k, w in enumerate(c)
+                     if core(w["text"]) not in STOPWORDS and len(core(w["text"])) >= 4]
             idx = [max(cands)[1]] if cands else []
-        out.append({"words": [w["text"] for w in c], "hl": idx, "start": start, "end": max(end, start + 0.2)})
+        out.append({"words": [w["text"] for w in c], "ids": [w["i"] for w in c], "hl": idx,
+                    "start": start, "end": max(end, start + 0.2)})
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Sous-titres ASS (style : blanc gras, contour noir, mot-clé en couleur, effet "pop")
-# --------------------------------------------------------------------------- #
 def ass_time(t):
     t = max(0.0, t)
-    h = int(t // 3600)
-    m = int((t % 3600) // 60)
-    s = t % 60
-    return f"{h}:{m:02d}:{s:05.2f}"
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
 def write_ass(chunks, path, color, size, y_frac, uppercase):
@@ -246,17 +295,15 @@ Style: Cap,{FONT_NAME},{size},&H00FFFFFF&,&H00FFFFFF&,&H00000000&,&H80000000&,0,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    lines = []
     y = int(H * y_frac)
+    lines = []
     for c in chunks:
         parts = []
         for k, w in enumerate(c["words"]):
-            w = w.upper() if uppercase else w
-            w = w.replace("{", "(").replace("}", ")")
+            w = (w.upper() if uppercase else w).replace("{", "(").replace("}", ")")
             parts.append(f"{{\\c{hl}}}{w}{{\\c&H00FFFFFF&}}" if k in c["hl"] else w)
-        text = " ".join(parts)
         anim = f"{{\\pos({W // 2},{y})\\fscx75\\fscy75\\t(0,90,\\fscx105\\fscy105)\\t(90,150,\\fscx100\\fscy100)}}"
-        lines.append(f"Dialogue: 0,{ass_time(c['start'])},{ass_time(c['end'])},Cap,,0,0,0,,{anim}{text}")
+        lines.append(f"Dialogue: 0,{ass_time(c['start'])},{ass_time(c['end'])},Cap,,0,0,0,,{anim}{' '.join(parts)}")
     with open(path, "w", encoding="utf-8") as f:
         f.write(header + "\n".join(lines) + "\n")
 
@@ -271,10 +318,132 @@ def write_srt(chunks, path):
 
 
 # --------------------------------------------------------------------------- #
-# Montage des plans (B-roll)
+# Effets sonores (générés, aucune banque de sons nécessaire)
+# --------------------------------------------------------------------------- #
+SFX_SYNTH = {
+    "whoosh": ("aevalsrc='0.9*(random(0)*2-1)*pow(sin(PI*t/0.45),2)':d=0.45:s=44100",
+               "bandpass=f=1800:width_type=o:w=2.5,highpass=f=300,volume=1.6"),
+    "pop": ("aevalsrc='sin(2*PI*(500*t+4000*t*t))*exp(-28*t)':d=0.18:s=44100", "volume=0.9"),
+    "boom": ("aevalsrc='sin(2*PI*(70*t-12*t*t))*exp(-3.5*t)+0.5*(random(0)*2-1)*exp(-18*t)':d=1.4:s=44100",
+             "lowpass=f=500,volume=2.2"),
+    "ding": ("aevalsrc='0.6*sin(2*PI*1318*t)*exp(-4*t)+0.3*sin(2*PI*2637*t)*exp(-6*t)':d=1.2:s=44100",
+             "volume=0.8"),
+    "glitch": ("aevalsrc='sgn(sin(2*PI*(220+880*floor(mod(t*25,4)))*t))*0.4*lt(mod(t,0.08),0.05)':d=0.35:s=44100",
+               "volume=0.7"),
+    "tick": ("aevalsrc='(random(0)*2-1)*exp(-120*mod(t,0.5))':d=1.0:s=44100", "highpass=f=2000,volume=0.8"),
+}
+
+
+def sfx_file(name, tmp, sfx_dir, cache):
+    if name in cache:
+        return cache[name]
+    path = None
+    if sfx_dir and os.path.isdir(sfx_dir):
+        for f in os.listdir(sfx_dir):
+            if os.path.splitext(f)[0].lower() == name and os.path.splitext(f)[1].lower() in AUDIO_EXT:
+                path = os.path.join(sfx_dir, f)
+    if path is None and name in SFX_SYNTH:
+        src, af = SFX_SYNTH[name]
+        path = os.path.join(tmp, f"sfx_{name}.wav")
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i", src, "-af", f"{af},aformat=channel_layouts=stereo", path])
+    if path is None:
+        print(f"  effet sonore « {name} » introuvable (ignoré)")
+    cache[name] = path
+    return path
+
+
+# --------------------------------------------------------------------------- #
+# Emojis et stickers
+# --------------------------------------------------------------------------- #
+def render_emoji(emoji, out, size):
+    from PIL import Image, ImageDraw, ImageFont
+    font_path = next((p for p in EMOJI_FONTS if os.path.exists(p)), None)
+    if not font_path:
+        return False
+    font = ImageFont.truetype(font_path, 109)
+    im = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((20, 20), emoji, font=font, embedded_color=True)
+    bbox = im.getbbox()
+    if not bbox:
+        return False
+    im = im.crop(bbox)
+    scale = size / max(im.size)
+    im = im.resize((max(2, int(im.width * scale)), max(2, int(im.height * scale))), Image.LANCZOS)
+    im.save(out)
+    return True
+
+
+def build_overlays(events, words, chunks, a, tmp):
+    """Transforme les événements emoji/sticker en liste d'incrustations horodatées."""
+    overlays, emoji_cache = [], {}
+    ytxt = int(H * a.caption_y)
+    sticker_spots = [(int(W * 0.27), int(H * 0.25)), (int(W * 0.73), int(H * 0.28)),
+                     (int(W * 0.30), int(H * 0.72)), (int(W * 0.70), int(H * 0.70))]
+    n_st = 0
+    for ev in events:
+        t = words[ev["word"]]["start"]
+        if ev["type"] == "emoji":
+            if ev["value"] not in emoji_cache:
+                p = os.path.join(tmp, f"emoji_{len(emoji_cache)}.png")
+                emoji_cache[ev["value"]] = p if render_emoji(ev["value"], p, a.emoji_size) else None
+            if emoji_cache[ev["value"]]:
+                overlays.append({"file": emoji_cache[ev["value"]], "t": t, "dur": 1.3,
+                                 "x": W // 2, "y": ytxt - 60 - a.emoji_size // 2, "size": a.emoji_size})
+        elif ev["type"] == "sticker":
+            path = ev["value"] if os.path.isabs(ev["value"]) else os.path.join(a.stickers or ".", ev["value"])
+            if not os.path.exists(path):
+                print(f"  sticker « {ev['value']} » introuvable (ignoré)")
+                continue
+            x, y = sticker_spots[n_st % len(sticker_spots)]
+            n_st += 1
+            overlays.append({"file": path, "t": t, "dur": 2.0, "x": x, "y": y, "size": a.sticker_size})
+    return overlays
+
+
+def animate_overlay(src, dur, size, out_dir):
+    """Pré-calcule l'animation (pop d'apparition, balancement, disparition) en images PNG."""
+    import math
+    from PIL import Image, ImageSequence
+    os.makedirs(out_dir, exist_ok=True)
+    img = Image.open(src)
+    frames_src = [f.convert("RGBA") for f in ImageSequence.Iterator(img)] or [img.convert("RGBA")]
+    frame_ms = img.info.get("duration", 100) or 100
+    canvas = int(size * 1.6)
+    n = max(1, int(dur * FPS))
+    for i in range(n):
+        t = i / FPS
+        base = frames_src[int(t * 1000 / frame_ms) % len(frames_src)]
+        k = min(1.0, t / 0.12) * (1 + 0.18 * math.sin(math.pi * min(1.0, t / 0.3)))
+        s = max(4, int(size * k))
+        ratio = s / max(base.size)
+        im = base.resize((max(2, int(base.width * ratio)), max(2, int(base.height * ratio))), Image.LANCZOS)
+        im = im.rotate(6 * math.sin(2 * math.pi * 1.3 * t), resample=Image.BICUBIC, expand=True)
+        if t > dur - 0.2:
+            a = im.getchannel("A").point(lambda v, f=max(0.0, (dur - t) / 0.2): int(v * f))
+            im.putalpha(a)
+        frame = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+        frame.alpha_composite(im, ((canvas - im.width) // 2, (canvas - im.height) // 2))
+        frame.save(os.path.join(out_dir, f"{i:04d}.png"))
+    return os.path.join(out_dir, "%04d.png")
+
+
+def auto_emoji_events(chunks, words, min_gap=3.5):
+    events, last = [], -99.0
+    for c in chunks:
+        for k in c["hl"]:
+            w = core(c["words"][k])
+            emo = next((e for key, e in AUTO_EMOJI if w.startswith(key)), None)
+            idx = c["ids"][k]
+            if emo and words[idx]["start"] - last >= min_gap:
+                events.append({"type": "emoji", "value": emo, "word": idx})
+                last = words[idx]["start"]
+    return events
+
+
+# --------------------------------------------------------------------------- #
+# Montage des plans (B-roll) + transitions
 # --------------------------------------------------------------------------- #
 def cut_points(chunks, total, cut_len):
-    """Coupe sur le début d'un sous-titre dès que ~cut_len secondes sont écoulées."""
     cuts, last = [0.0], 0.0
     for c in chunks:
         if c["start"] - last >= cut_len * 0.85:
@@ -286,32 +455,46 @@ def cut_points(chunks, total, cut_len):
     return list(zip(cuts[:-1], cuts[1:]))
 
 
-def render_segment(src, dur, offset, out, idx):
-    cover = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
-    if src is None:  # fond animé par défaut
+def transition_filter(kind, idx):
+    if idx == 0 or kind == "none":
+        return ""
+    if kind == "mix":
+        kind = ["punch", "flash", "punch", "slide"][idx % 4]
+    if kind == "punch":  # zoom d'impact qui se relâche
+        z = "(1+0.18*max(0\\,1-t/0.28))"
+        return f",scale=w='{W}*{z}':h='{H}*{z}':eval=frame,crop={W}:{H}"
+    if kind == "flash":
+        return ",fade=in:st=0:d=0.18:color=white"
+    if kind == "slide":  # entrée rapide par la droite
+        return f",pad={W * 2}:{H}:0:0:black,crop={W}:{H}:x='max(0\\,{W}*(1-t/0.2))':y=0"
+    return ""
+
+
+def render_segment(src, dur, offset, out, idx, transition):
+    frames = max(1, int(round(dur * FPS)))
+    trans = transition_filter(transition, idx)
+    enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
+    if src is None:
         hue = (idx * 47) % 360
         run(["ffmpeg", "-y", "-f", "lavfi", "-i",
              f"gradients=s={W}x{H}:c0=0x0b1026:c1=0x3a1c71:x0=0:y0=0:x1={W}:y1={H}:speed=0.02:d={dur}:r={FPS}",
-             "-vf", f"hue=h={hue},format=yuv420p", "-t", f"{dur:.3f}",
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out])
+             "-vf", f"hue=h={hue}{trans},format=yuv420p", "-frames:v", str(frames), *enc, out])
         return
     ext = os.path.splitext(src)[1].lower()
-    frames = max(1, int(round(dur * FPS)))
-    if ext in IMAGE_EXT:  # effet Ken Burns (zoom lent) sur les images
-        zin = idx % 2 == 0
-        z = f"1+0.12*on/{frames}" if zin else f"1.12-0.12*on/{frames}"
+    if ext in IMAGE_EXT:
+        z = f"1+0.12*on/{frames}" if idx % 2 == 0 else f"1.12-0.12*on/{frames}"
         vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
               f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
-              "setsar=1,format=yuv420p")
+              f"setsar=1{trans},format=yuv420p")
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", src, "-vf", vf,
-             "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out])
+             "-frames:v", str(frames), *enc, out])
     else:
+        vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}{trans},format=yuv420p"
         run(["ffmpeg", "-y", "-stream_loop", "-1", "-ss", f"{offset:.3f}", "-i", src,
-             "-vf", f"{cover},fps={FPS},format=yuv420p", "-an", "-frames:v", str(frames),
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out])
+             "-vf", vf, "-an", "-frames:v", str(frames), *enc, out])
 
 
-def build_broll(media, segments, tmp, shuffle):
+def build_broll(media, segments, tmp, shuffle, transition):
     files = list(media)
     if shuffle:
         random.shuffle(files)
@@ -329,7 +512,7 @@ def build_broll(media, segments, tmp, shuffle):
             offsets[src] = off + dur
         out = os.path.join(tmp, f"seg_{i:04d}.mp4")
         print(f"  plan {i + 1}/{len(segments)}  {dur:4.1f}s  {os.path.basename(src) if src else '(fond)'}")
-        render_segment(src, dur, off, out, i)
+        render_segment(src, dur, off, out, i, transition)
         parts.append(out)
     lst = os.path.join(tmp, "concat.txt")
     with open(lst, "w") as f:
@@ -342,39 +525,83 @@ def build_broll(media, segments, tmp, shuffle):
 # --------------------------------------------------------------------------- #
 # Assemblage final
 # --------------------------------------------------------------------------- #
+LOOKS = {
+    "none": "",
+    "cinema": "eq=contrast=1.10:saturation=1.20:brightness=-0.02,vignette=PI/4.5,noise=alls=6:allf=t",
+    "vif": "eq=contrast=1.08:saturation=1.45,unsharp=5:5:0.6",
+    "sombre": "eq=contrast=1.18:saturation=0.85:brightness=-0.06,vignette=PI/3.5,noise=alls=8:allf=t",
+    "retro": "curves=preset=vintage,vignette=PI/4,noise=alls=12:allf=t",
+}
+
+
 def ff_escape(path):
     return path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
 
 
-def final_mix(base, voice, ass, out, total, music, music_vol, logo, logo_size, handle):
+def final_mix(base, voice, ass, out, total, a, overlays, sfx_events, shake_times):
     inputs = ["-i", base, "-i", voice]
-    fc = [f"[0:v]ass='{ff_escape(ass)}':fontsdir='{ff_escape(FONTS_DIR)}'[v0]"]
+    fc, n = [], 2
+    vf = []
+    if LOOKS.get(a.look):
+        vf.append(LOOKS[a.look])
+    if shake_times:  # tremblement de l'image sur les « boom »
+        win = "+".join(f"between(t\\,{t:.2f}\\,{t + 0.45:.2f})" for t in shake_times)
+        m = 24
+        vf.append(f"scale={W + 2 * m}:{H + 2 * m},crop={W}:{H}:"
+                  f"x='{m}+({win})*{m}*sin(t*73)':y='{m}+({win})*{m}*cos(t*61)'")
+    vf.append(f"ass='{ff_escape(ass)}':fontsdir='{ff_escape(FONTS_DIR)}'")
+    fc.append(f"[0:v]{','.join(vf)}[v0]")
     vlast = "v0"
-    n = 2
-    if logo:
-        inputs += ["-i", logo]
-        r = logo_size / 2
-        fc.append(
-            f"[{n}:v]scale={logo_size}:{logo_size}:force_original_aspect_ratio=increase,"
-            f"crop={logo_size}:{logo_size},format=rgba,"
-            f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(X-{r},Y-{r}),{r}),alpha(X,Y),0)'[lg]")
-        fc.append(f"[{vlast}][lg]overlay=W-w-40:60[v1]")
-        vlast = "v1"
+
+    tmp = os.path.dirname(ass)
+    for i, ov in enumerate(overlays):  # emojis + stickers avec effet « pop » et léger balancement
+        pattern = animate_overlay(ov["file"], ov["dur"], ov["size"], os.path.join(tmp, f"ov{i}"))
+        inputs += ["-framerate", str(FPS), "-i", pattern]
+        fc.append(f"[{n}:v]format=rgba,setpts=PTS-STARTPTS+{ov['t']:.3f}/TB[o{i}]")
+        fc.append(f"[{vlast}][o{i}]overlay=x='{ov['x']}-w/2':y='{ov['y']}-h/2':eof_action=pass[vo{i}]")
+        vlast = f"vo{i}"
         n += 1
-    if handle:
-        txt = handle.replace(":", "\\:").replace("'", "\\'")
+
+    if a.logo:
+        inputs += ["-i", a.logo]
+        s, r = a.logo_size, a.logo_size / 2
+        fc.append(f"[{n}:v]scale={s}:{s}:force_original_aspect_ratio=increase,crop={s}:{s},format=rgba,"
+                  f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(X-{r},Y-{r}),{r}),alpha(X,Y),0)'[lg]")
+        fc.append(f"[{vlast}][lg]overlay=W-w-40:60[vl]")
+        vlast = "vl"
+        n += 1
+    if a.handle:
+        txt = a.handle.replace(":", "\\:").replace("'", "\\'")
         fc.append(f"[{vlast}]drawtext=fontfile='{ff_escape(FONT_FILE)}':text='{txt}':fontsize=34:"
-                  f"fontcolor=white@0.85:borderw=2:bordercolor=black@0.6:x=w-tw-40:y=h*0.62[v2]")
-        vlast = "v2"
-    if music:
-        inputs += ["-stream_loop", "-1", "-i", music]
-        fc.append("[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[va][vk]")
-        fc.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={music_vol}[m]")
+                  f"fontcolor=white@0.85:borderw=2:bordercolor=black@0.6:x=w-tw-40:y=h*0.62[vh]")
+        vlast = "vh"
+
+    # --- audio : voix + musique (baissée sous la voix) + effets sonores ---
+    fc.append("[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[va][vk]")
+    mix = ["[va]"]
+    if a.music:
+        inputs += ["-stream_loop", "-1", "-i", a.music]
+        fc.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={a.music_volume}[m]")
         fc.append("[m][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md]")
-        fc.append("[va][md]amix=inputs=2:duration=first:normalize=0[a]")
+        mix.append("[md]")
+        n += 1
     else:
-        fc.append("[1:a]aformat=sample_rates=44100:channel_layouts=stereo[a]")
-    run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(fc),
+        fc.append("[vk]anullsink")
+    for i, (t, path, vol) in enumerate(sfx_events):
+        inputs += ["-i", path]
+        d = int(max(0, t) * 1000)
+        fc.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={vol},adelay={d}|{d}[s{i}]")
+        mix.append(f"[s{i}]")
+        n += 1
+    if len(mix) > 1:
+        fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.95[a]")
+    else:
+        fc.append("[va]anull[a]")
+
+    script = os.path.join(os.path.dirname(ass), "graph.txt")
+    with open(script, "w") as f:
+        f.write(";\n".join(fc))
+    run(["ffmpeg", "-y", *inputs, "-filter_complex_script", script,
          "-map", f"[{vlast}]", "-map", "[a]", "-t", f"{total:.3f}",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out])
@@ -383,8 +610,8 @@ def final_mix(base, voice, ass, out, total, music, music_vol, logo, logo_size, h
 # --------------------------------------------------------------------------- #
 def main():
     p = argparse.ArgumentParser(description="Génère une vidéo verticale faceless avec sous-titres animés.")
-    p.add_argument("--script", help="Fichier texte du script (mettre *mot* pour forcer la couleur).")
-    p.add_argument("--audio", help="Voix off (mp3/wav/m4a...). Sans --audio, voix de synthèse espeak-ng.")
+    p.add_argument("--script", help="Texte du script (voir l'aide en haut du fichier pour emojis/effets).")
+    p.add_argument("--audio", help="Voix off. Sans --audio, voix de synthèse espeak-ng.")
     p.add_argument("--broll", help="Dossier d'images/vidéos utilisées dans l'ordre alphabétique.")
     p.add_argument("--shuffle", action="store_true", help="Mélanger l'ordre des plans.")
     p.add_argument("--logo", help="Image du logo (affichée ronde en haut à droite).")
@@ -392,13 +619,28 @@ def main():
     p.add_argument("--handle", help="Texte discret affiché à droite, ex. @moncompte.")
     p.add_argument("--music", help="Musique de fond (baisse automatiquement quand la voix parle).")
     p.add_argument("--music-volume", type=float, default=0.18)
+    # effets visuels
+    p.add_argument("--transition", default="mix", choices=["mix", "punch", "flash", "slide", "none"],
+                   help="Effet à chaque changement de plan (défaut : mélange).")
+    p.add_argument("--look", default="cinema", choices=list(LOOKS), help="Étalonnage / grain / vignette.")
+    # effets sonores
+    p.add_argument("--sfx-dir", help="Dossier de vos propres sons (boom.mp3 remplace le boom intégré, etc.).")
+    p.add_argument("--no-auto-sfx", action="store_true",
+                   help="Désactive les sons automatiques (whoosh aux coupes, pop sur emojis/stickers).")
+    p.add_argument("--sfx-volume", type=float, default=0.55)
+    # emojis / stickers
+    p.add_argument("--auto-emoji", action="store_true", help="Ajoute des emojis selon les mots-clés.")
+    p.add_argument("--emoji-size", type=int, default=230)
+    p.add_argument("--stickers", help="Dossier des stickers (PNG/WebP transparents ou GIF).")
+    p.add_argument("--sticker-size", type=int, default=380)
+    # sous-titres
     p.add_argument("--color", default="#9BFF00", help="Couleur du mot-clé (défaut vert fluo).")
     p.add_argument("--font-size", type=int, default=74)
     p.add_argument("--caption-y", type=float, default=0.5, help="Position verticale (0=haut, 1=bas).")
-    p.add_argument("--uppercase", action="store_true", help="Sous-titres en majuscules.")
+    p.add_argument("--uppercase", action="store_true")
     p.add_argument("--cut", type=float, default=3.0, help="Durée moyenne d'un plan en secondes.")
-    p.add_argument("--whisper-model", default="small", help="tiny/base/small/medium (si disponible).")
-    p.add_argument("--no-whisper", action="store_true", help="Ne pas tenter Whisper.")
+    p.add_argument("--whisper-model", default="small")
+    p.add_argument("--no-whisper", action="store_true")
     p.add_argument("--language", default="fr")
     p.add_argument("--timings", help="Réutiliser un fichier *_timings.json corrigé à la main.")
     p.add_argument("--out", default="video.mp4")
@@ -410,7 +652,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="faceless_")
     stem = os.path.splitext(a.out)[0]
     script_text = open(a.script, encoding="utf-8").read() if a.script else ""
-    script_words = parse_script(script_text) if script_text else []
+    script_words, events = parse_script(script_text) if script_text else ([], [])
 
     print("1/4  Voix off")
     voice = a.audio
@@ -423,21 +665,28 @@ def main():
     print("2/4  Synchronisation des sous-titres")
     if a.timings:
         words = json.load(open(a.timings, encoding="utf-8"))
+        mapping = map_script_to_spoken(script_words, words) if script_words else {}
         print("  horodatages relus depuis", a.timings)
     else:
         words = None if a.no_whisper else whisper_words(voice, a.whisper_model, a.language)
         if words:
             print(f"  Whisper : {len(words)} mots détectés")
-            words = apply_forced_keywords(words, script_words)
+            mapping = map_script_to_spoken(script_words, words) if script_words else {}
         else:
             if not script_words:
                 sys.exit("Erreur : Whisper indisponible, fournissez le texte avec --script.")
             words = approx_align([dict(w) for w in script_words], voice)
+            mapping = {i: i for i in range(len(words))}
             print(f"  alignement approximatif sur les silences : {len(words)} mots")
         with open(stem + "_timings.json", "w", encoding="utf-8") as f:
-            json.dump(words, f, ensure_ascii=False, indent=1)
+            json.dump([{k: v for k, v in w.items() if k != "i"} for w in words], f, ensure_ascii=False, indent=1)
+    for ev in events:
+        ev["word"] = mapping.get(ev["word"], min(ev["word"], len(words) - 1))
 
     chunks = make_chunks(words)
+    if a.auto_emoji:
+        taken = {ev["word"] for ev in events if ev["type"] == "emoji"}
+        events += [e for e in auto_emoji_events(chunks, words) if e["word"] not in taken]
     ass = os.path.join(tmp, "subs.ass")
     write_ass(chunks, ass, a.color, a.font_size, a.caption_y, a.uppercase)
     write_srt(chunks, stem + ".srt")
@@ -450,12 +699,30 @@ def main():
         if not media:
             print("  aucun média trouvé dans", a.broll, "-> fond animé")
     segments = cut_points(chunks, total, a.cut)
-    base = build_broll(media, segments, tmp, a.shuffle)
+    base = build_broll(media, segments, tmp, a.shuffle, a.transition)
 
-    print("4/4  Assemblage final (sous-titres, logo, musique)")
-    final_mix(base, voice, ass, a.out, total, a.music, a.music_volume, a.logo, a.logo_size, a.handle)
+    print("4/4  Effets, sous-titres, emojis, stickers, sons")
+    overlays = build_overlays(events, words, chunks, a, tmp)
+    cache, sfx_events, shake = {}, [], []
+    for ev in events:
+        if ev["type"] == "sfx":
+            f = sfx_file(ev["value"], tmp, a.sfx_dir, cache)
+            if f:
+                t = words[ev["word"]]["start"]
+                sfx_events.append((t - (0.15 if ev["value"] == "whoosh" else 0.0), f, a.sfx_volume * 1.3))
+                if ev["value"] == "boom":
+                    shake.append(t)
+    if not a.no_auto_sfx:
+        wh = sfx_file("whoosh", tmp, a.sfx_dir, cache)
+        if wh:
+            sfx_events += [(s - 0.18, wh, a.sfx_volume * 0.6) for s, _ in segments[1:]]
+        pop = sfx_file("pop", tmp, a.sfx_dir, cache)
+        if pop:
+            sfx_events += [(ov["t"], pop, a.sfx_volume) for ov in overlays]
+    final_mix(base, voice, ass, a.out, total, a, overlays, sfx_events, shake)
     shutil.rmtree(tmp, ignore_errors=True)
-    print(f"\nTerminé : {a.out}  ({total:.1f} s, {len(segments)} plans, {len(chunks)} sous-titres)")
+    print(f"\nTerminé : {a.out}  ({total:.1f} s, {len(segments)} plans, {len(chunks)} sous-titres, "
+          f"{len(overlays)} emojis/stickers, {len(sfx_events)} effets sonores)")
     print(f"Fichiers annexes : {stem}.srt  {stem}_timings.json")
 
 

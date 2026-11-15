@@ -15,7 +15,7 @@ Crée automatiquement une vidéo verticale 1080×1920 dans le style « actu / my
 - Optionnel : `pip install faster-whisper` pour une synchro mot à mot exacte
   (le modèle se télécharge depuis huggingface.co au premier lancement).
   Sans Whisper, le script répartit le texte sur la voix en détectant les silences.
-- Optionnel : `espeak-ng` pour la voix de synthèse de test.
+- Optionnel : `espeak-ng` (voix de test), `fonts-noto-color-emoji` + `pillow` (emojis et stickers).
 
 ## Utilisation
 
@@ -31,6 +31,34 @@ python3 faceless.py \
 ```
 
 Fichiers produits : `video.mp4`, `video.srt` (sous-titres) et `video_timings.json`.
+
+## Emojis, stickers et effets sonores dans le script
+
+Placez-les **juste après le mot** au moment duquel ils doivent apparaître :
+
+```text
+{boom} Le 12 novembre, un pilote a filmé un objet lumineux 🛸 au-dessus de l'océan.
+{sticker:breaking.png} L'armée a refusé de commenter 🤫. Dites-le en commentaire 👇
+```
+
+| Dans le texte | Résultat |
+|---|---|
+| `🛸` (n'importe quel emoji) | emoji animé (apparition « pop » + balancement) au-dessus du sous-titre |
+| `{sticker:fichier.png}` | sticker du dossier `--stickers` (PNG/WebP transparent ou GIF animé) |
+| `{boom}` | impact grave + **tremblement de l'image** |
+| `{whoosh}` `{pop}` `{ding}` `{glitch}` `{tick}` | effets sonores intégrés (générés, libres de droits) |
+| `{monson}` | votre fichier `monson.mp3` du dossier `--sfx-dir` |
+
+Automatiquement (désactivable avec `--no-auto-sfx`) : un *whoosh* à chaque changement
+de plan et un *pop* à chaque emoji/sticker. Avec `--auto-emoji`, des emojis sont ajoutés
+selon les mots-clés (ovni 🛸, armée 🪖, argent 💰, secret 🤫…).
+
+## Effets visuels
+
+| Option | Choix |
+|---|---|
+| `--transition` | `mix` (défaut : alterne les effets), `punch` (zoom d'impact), `flash` (flash blanc), `slide` (glissé), `none` |
+| `--look` | `cinema` (défaut : contraste, vignette, grain), `vif`, `sombre`, `retro`, `none` |
 
 ### Corriger un sous-titre mal calé
 
