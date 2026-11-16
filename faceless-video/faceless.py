@@ -37,6 +37,7 @@ EMOJI_FONTS = ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
                "/System/Library/Fonts/Apple Color Emoji.ttc"]
 
 W, H, FPS = 1080, 1920, 30
+OPTS = {"fit": "cover", "tag": "", "tag_skip": ()}  # réglés depuis la ligne de commande
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi"}
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 STICKER_EXT = {".png", ".webp", ".gif"}
@@ -598,17 +599,35 @@ def render_segment(src, dur, offset, out, idx, transition):
              "-vf", f"hue=h={hue}{trans},format=yuv420p", "-frames:v", str(frames), *enc, out])
         return
     ext = os.path.splitext(src)[1].lower()
+    tag = ""
+    if OPTS["tag"] and ext in IMAGE_EXT and os.path.basename(src) not in OPTS["tag_skip"]:
+        txt = OPTS["tag"].replace(":", "\\:").replace("'", "\\'")
+        tag = (f",drawbox=x=40:y=150:w={34 + len(OPTS['tag']) * 21}:h=58:color=0x08142B@0.85:t=fill,"
+               f"drawbox=x=40:y=150:w=8:h=58:color=0xE63946:t=fill,"
+               f"drawtext=fontfile='{FONT_FILE}':text='{txt}':fontsize=30:fontcolor=white:x=62:y=165")
+    if ext in IMAGE_EXT and OPTS["fit"] == "contain":
+        # image entière (jamais déformée ni rognée) sur un fond flouté de la même image
+        fw = W - 60
+        z = f"(1+0.05*t/{dur:.3f})" if idx % 2 == 0 else f"(1.05-0.05*t/{dur:.3f})"
+        fc = (f"[0:v]split=2[a][b];"
+              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,"
+              f"eq=brightness=-0.18:saturation=0.8[bg];"
+              f"[b]scale={fw}:-2:flags=lanczos,scale=w='{fw}*{z}':h=-2:eval=frame:flags=bicubic[fg];"
+              f"[bg][fg]overlay=x='(W-w)/2':y='{int(H * 0.40)}-h/2':shortest=1,setsar=1{tag}{trans},format=yuv420p[v]")
+        run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", src, "-filter_complex", fc,
+             "-map", "[v]", "-frames:v", str(frames), *enc, out])
+        return
     if ext in IMAGE_EXT:
         motion = idx % 4
         if motion in (1, 3):  # panoramique horizontal lent (montre toute la largeur de la photo)
             sx = f"(iw-ow)*t/{dur:.3f}" if motion == 1 else f"(iw-ow)*(1-t/{dur:.3f})"
             vf = (f"scale=-2:{int(H * 1.08)},scale='max(iw\\,{int(W * 1.25)})':-2,"
-                  f"crop={W}:{H}:x='{sx}':y='(ih-oh)/2',setsar=1{trans},format=yuv420p")
+                  f"crop={W}:{H}:x='{sx}':y='(ih-oh)/2',setsar=1{tag}{trans},format=yuv420p")
         else:  # zoom avant / arrière (effet Ken Burns)
             z = f"1+0.12*on/{frames}" if motion == 0 else f"1.12-0.12*on/{frames}"
             vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
                   f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
-                  f"setsar=1{trans},format=yuv420p")
+                  f"setsar=1{tag}{trans},format=yuv420p")
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", src, "-vf", vf,
              "-frames:v", str(frames), *enc, out])
     else:
@@ -638,7 +657,8 @@ def build_broll(media, segments, tmp, shuffle, transition, img_plan=()):
         if src in durs:
             off = offsets[src]
             if durs[src] and off + dur > durs[src]:
-                off = 0.0
+                # plus assez de vidéo : on cale le plan sur la fin du clip plutôt que de repartir au début
+                off = max(0.0, durs[src] - dur) if off < durs[src] - 0.05 else 0.0
             offsets[src] = off + dur
         out = os.path.join(tmp, f"seg_{i:04d}.mp4")
         print(f"  plan {i + 1}/{len(segments)}  {dur:4.1f}s  {os.path.basename(src) if src else '(fond)'}")
@@ -679,6 +699,15 @@ def final_mix(base, voice, ass, out, total, a, overlays, sfx_events, shake_times
         m = 24
         vf.append(f"scale={W + 2 * m}:{H + 2 * m},crop={W}:{H}:"
                   f"x='{m}+({win})*{m}*sin(t*73)':y='{m}+({win})*{m}*cos(t*61)'")
+    if a.banner:  # bandeau sobre : sujet · lieu · date · source
+        parts = [x.strip() for x in a.banner.split("|")]
+        y0 = int(H * 0.775)
+        vf.append(f"drawbox=x=40:y={y0}:w={W - 200}:h=118:color=0x08142B@0.92:t=fill,"
+                  f"drawbox=x=40:y={y0}:w=12:h=118:color=0xE63946:t=fill")
+        for k, txt in enumerate(parts[:2]):
+            txt = txt.replace(":", "\\:").replace("'", "\\'").replace(",", "\\,")
+            vf.append(f"drawtext=fontfile='{ff_escape(FONT_FILE)}':text='{txt}':fontsize={38 if k == 0 else 26}:"
+                      f"fontcolor={'white' if k == 0 else '0xC9D3E3'}:x=74:y={y0 + (18 if k == 0 else 70)}")
     vf.append(f"ass='{ff_escape(ass)}':fontsdir='{ff_escape(FONTS_DIR)}'")
     fc.append(f"[0:v]{','.join(vf)}[v0]")
     vlast = "v0"
@@ -707,11 +736,11 @@ def final_mix(base, voice, ass, out, total, a, overlays, sfx_events, shake_times
         vlast = "vh"
 
     # --- audio : voix + musique (baissée sous la voix) + effets sonores ---
-    fc.append("[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[va][vk]")
+    fc.append("[1:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[va][vk]")
     mix = ["[va]"]
     if a.music:
         inputs += ["-stream_loop", "-1", "-i", a.music]
-        fc.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={a.music_volume}[m]")
+        fc.append(f"[{n}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={a.music_volume}[m]")
         fc.append("[m][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md]")
         mix.append("[md]")
         n += 1
@@ -720,13 +749,14 @@ def final_mix(base, voice, ass, out, total, a, overlays, sfx_events, shake_times
     for i, (t, path, vol) in enumerate(sfx_events):
         inputs += ["-i", path]
         d = int(max(0, t) * 1000)
-        fc.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={vol},adelay={d}|{d}[s{i}]")
+        fc.append(f"[{n}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol},adelay={d}|{d}[s{i}]")
         mix.append(f"[s{i}]")
         n += 1
     if len(mix) > 1:
-        fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.95[a]")
+        fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.95[am]")
     else:
-        fc.append("[va]anull[a]")
+        fc.append("[va]anull[am]")
+    fc.append("[am]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]")  # niveau social (-16 LUFS), 48 kHz
 
     script = os.path.join(os.path.dirname(ass), "graph.txt")
     with open(script, "w") as f:
@@ -734,7 +764,7 @@ def final_mix(base, voice, ass, out, total, a, overlays, sfx_events, shake_times
     run(["ffmpeg", "-y", *inputs, "-filter_complex_script", script,
          "-map", f"[{vlast}]", "-map", "[a]", "-t", f"{total:.3f}",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-         "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out])
+         "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out])
 
 
 # --------------------------------------------------------------------------- #
@@ -753,6 +783,11 @@ def main():
     p.add_argument("--transition", default="mix", choices=["mix", "punch", "flash", "slide", "none"],
                    help="Effet à chaque changement de plan (défaut : mélange).")
     p.add_argument("--look", default="cinema", choices=list(LOOKS), help="Étalonnage / grain / vignette.")
+    p.add_argument("--fit", default="cover", choices=["cover", "contain"],
+                   help="contain : image entière sur fond flouté (jamais rognée ni déformée).")
+    p.add_argument("--tag", default="", help="Étiquette sur les images, ex. « ILLUSTRATION IA ».")
+    p.add_argument("--tag-skip", default="", help="Fichiers sans étiquette, séparés par des virgules.")
+    p.add_argument("--banner", default="", help="Bandeau sobre « Titre | sous-titre (lieu, date, source) ».")
     # effets sonores
     p.add_argument("--sfx-dir", help="Dossier de vos propres sons (boom.mp3 remplace le boom intégré, etc.).")
     p.add_argument("--no-auto-sfx", action="store_true",
@@ -842,6 +877,7 @@ def main():
                 img_plan.append((0.0 if ev["word"] == 0 else words[ev["word"]]["start"], paths))
     img_plan.sort(key=lambda x: x[0])
     segments = cut_points(chunks, total, a.cut, [t for t, _ in img_plan])
+    OPTS.update(fit=a.fit, tag=a.tag, tag_skip=tuple(x.strip() for x in a.tag_skip.split(",") if x.strip()))
     base = build_broll(media, segments, tmp, a.shuffle, a.transition, img_plan)
 
     print("4/4  Effets, sous-titres, emojis, stickers, sons")

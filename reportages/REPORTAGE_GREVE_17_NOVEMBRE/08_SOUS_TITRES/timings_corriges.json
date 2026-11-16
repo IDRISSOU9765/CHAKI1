@@ -1,0 +1,737 @@
+[
+ {
+  "text": "Pourquoi",
+  "start": 0.0,
+  "end": 0.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "la",
+  "start": 0.22,
+  "end": 0.44,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "France",
+  "start": 0.44,
+  "end": 0.74,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "manifeste-t-elle",
+  "start": 0.74,
+  "end": 1.62,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "encore",
+  "start": 1.62,
+  "end": 1.88,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "demain",
+  "start": 1.88,
+  "end": 2.22,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Ce",
+  "start": 3.06,
+  "end": 3.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "mardi",
+  "start": 3.22,
+  "end": 3.48,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "17",
+  "start": 3.48,
+  "end": 3.9,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "novembre",
+  "start": 3.9,
+  "end": 4.62,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "une",
+  "start": 5.0,
+  "end": 5.26,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "nouvelle",
+  "start": 5.26,
+  "end": 5.5,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "journée",
+  "start": 5.5,
+  "end": 5.96,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 5.96,
+  "end": 6.18,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "grève",
+  "start": 6.18,
+  "end": 6.64,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 6.64,
+  "end": 7.16,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 7.16,
+  "end": 7.32,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "manifestations",
+  "start": 7.32,
+  "end": 7.9,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "contre",
+  "start": 7.9,
+  "end": 8.34,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "la",
+  "start": 8.34,
+  "end": 8.52,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "vie",
+  "start": 8.52,
+  "end": 8.66,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "chère",
+  "start": 8.66,
+  "end": 9.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "est",
+  "start": 9.0,
+  "end": 9.18,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "prévue",
+  "start": 9.18,
+  "end": 9.5,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "partout",
+  "start": 9.5,
+  "end": 9.88,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "dans",
+  "start": 9.88,
+  "end": 10.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "le",
+  "start": 10.06,
+  "end": 10.18,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "pays",
+  "start": 10.18,
+  "end": 10.46,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "L'UNSA",
+  "start": 11.52,
+  "end": 12.52,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 12.52,
+  "end": 12.7,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Force",
+  "start": 12.7,
+  "end": 12.94,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Ouvrière",
+  "start": 12.94,
+  "end": 13.44,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "appellent",
+  "start": 13.44,
+  "end": 13.96,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 13.96,
+  "end": 14.04,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "la",
+  "start": 14.04,
+  "end": 14.14,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "grève",
+  "start": 14.14,
+  "end": 14.52,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "FO",
+  "start": 14.52,
+  "end": 15.18,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Fonction",
+  "start": 15.18,
+  "end": 15.8,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "publique",
+  "start": 15.8,
+  "end": 16.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "rejoint",
+  "start": 16.3,
+  "end": 16.64,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'intersyndicale",
+  "start": 16.64,
+  "end": 18.02,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Ce",
+  "start": 18.02,
+  "end": 18.34,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "qu'ils",
+  "start": 18.34,
+  "end": 18.54,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "réclament",
+  "start": 18.54,
+  "end": 19.06,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Des",
+  "start": 20.04,
+  "end": 20.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "hausses",
+  "start": 20.22,
+  "end": 20.5,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 20.5,
+  "end": 20.64,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "salaires",
+  "start": 20.64,
+  "end": 21.14,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "le",
+  "start": 21.56,
+  "end": 21.68,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "dégel",
+  "start": 21.68,
+  "end": 22.04,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "du",
+  "start": 22.04,
+  "end": 22.28,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "point",
+  "start": 22.28,
+  "end": 22.5,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "d'indice",
+  "start": 22.5,
+  "end": 23.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 23.06,
+  "end": 23.54,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "des",
+  "start": 23.54,
+  "end": 23.68,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "mesures",
+  "start": 23.68,
+  "end": 23.96,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "concrètes",
+  "start": 23.96,
+  "end": 24.6,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "contre",
+  "start": 24.6,
+  "end": 24.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "la",
+  "start": 24.82,
+  "end": 25.02,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "vie",
+  "start": 25.02,
+  "end": 25.14,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "chère",
+  "start": 25.14,
+  "end": 25.48,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "La",
+  "start": 26.75,
+  "end": 27.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "mobilisation",
+  "start": 27.06,
+  "end": 27.66,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "touchera",
+  "start": 27.66,
+  "end": 28.14,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 28.14,
+  "end": 28.28,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "nombreuses",
+  "start": 28.28,
+  "end": 28.74,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "villes",
+  "start": 28.74,
+  "end": 29.34,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "Saint-Nazaire",
+  "start": 29.34,
+  "end": 30.14,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "Niort",
+  "start": 30.42,
+  "end": 30.96,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "Thouars",
+  "start": 31.22,
+  "end": 31.74,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "ou",
+  "start": 32.1,
+  "end": 32.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "encore",
+  "start": 32.22,
+  "end": 32.42,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'Orne",
+  "start": 32.42,
+  "end": 33.0,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "où",
+  "start": 33.28,
+  "end": 33.38,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "cinq",
+  "start": 33.38,
+  "end": 33.68,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "manifestations",
+  "start": 33.68,
+  "end": 34.4,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "sont",
+  "start": 34.4,
+  "end": 34.68,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "annoncées",
+  "start": 34.68,
+  "end": 35.3,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Au",
+  "start": 35.78,
+  "end": 36.010000000000005,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Havre",
+  "start": 36.010000000000005,
+  "end": 36.24,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 36.24,
+  "end": 36.34,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 36.34,
+  "end": 36.57,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Rouen",
+  "start": 36.57,
+  "end": 36.8,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "les",
+  "start": 37.18,
+  "end": 37.24,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "dockers",
+  "start": 37.24,
+  "end": 37.62,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "seront",
+  "start": 37.62,
+  "end": 37.84,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "en",
+  "start": 37.84,
+  "end": 38.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "grève",
+  "start": 38.06,
+  "end": 38.38,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "pendant",
+  "start": 38.38,
+  "end": 38.6,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "24",
+  "start": 38.6,
+  "end": 39.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "heures",
+  "start": 39.0,
+  "end": 39.34,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Alors",
+  "start": 40.44,
+  "end": 40.84,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "selon",
+  "start": 41.28,
+  "end": 41.48,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "vous",
+  "start": 41.48,
+  "end": 41.76,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "le",
+  "start": 41.76,
+  "end": 41.9,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "vrai",
+  "start": 41.9,
+  "end": 42.04,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "problème",
+  "start": 42.04,
+  "end": 42.42,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "les",
+  "start": 42.86,
+  "end": 42.92,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "salaires",
+  "start": 42.92,
+  "end": 43.44,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "ou",
+  "start": 43.44,
+  "end": 43.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 43.82,
+  "end": 43.94,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "prix",
+  "start": 43.94,
+  "end": 44.18,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Dites-le",
+  "start": 44.84,
+  "end": 45.28,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "en",
+  "start": 45.28,
+  "end": 45.42,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "commentaire",
+  "start": 45.42,
+  "end": 45.98,
+  "forced": false,
+  "pause": 2.0
+ }
+]

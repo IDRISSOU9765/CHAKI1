@@ -1,0 +1,10 @@
+{img:01_titre.png} Pourquoi la France manifeste-t-elle encore *demain* ?
+{img:02_foule_cgt.png} Ce mardi 17 novembre, une nouvelle journée de grève et de manifestations contre la *vie* *chère* est prévue partout dans le pays.
+{img:03_unsa_fo.png} L'UNSA et Force Ouvrière appellent à la *grève*.
+{img:04_fo_fp.png} FO Fonction publique rejoint *l'intersyndicale*.
+{img:05_salaires.png} Ce qu'ils réclament ? Des hausses de *salaires*,
+{img:06_point_indice.png} le dégel du point *d'indice*,
+{img:07_vie_chere.png} et des mesures concrètes contre la vie *chère*.
+{whoosh} {img:08_carte.mp4} La mobilisation touchera de nombreuses villes : Saint-Nazaire, Niort, Thouars, ou encore l'Orne, où cinq manifestations sont annoncées.
+{whoosh} {img:09_dockers.png} Au Havre et à Rouen, les *dockers* seront en grève pendant 24 heures.
+{img:10_question.png} Alors, selon vous, le vrai problème : les *salaires*, ou les *prix* ? Dites-le en commentaire.
