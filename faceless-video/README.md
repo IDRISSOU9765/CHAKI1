@@ -93,3 +93,17 @@ Ouvrez `video_timings.json`, modifiez `start` / `end` ou le texte d'un mot, mett
 3. Utilisez des images libres de droits (Pexels, Pixabay) ou générées par IA, et votre propre logo.
 
 Police : Montserrat ExtraBold, licence SIL Open Font License (voir `fonts/OFL-LICENSE.txt`).
+
+## Images libres de droits : Openverse
+
+`openverse.py` cherche des images sous licence Creative Commons / domaine public sur Openverse,
+les télécharge et écrit pour chacune la mention de crédit (auteur, licence, lien) dans `CREDITS.md`.
+
+```bash
+python3 openverse.py "Assemblée nationale" --n 8 --out medias/            # usage commercial + modification autorisés
+python3 openverse.py "port du Havre" --source wikimedia --orientation vertical --list
+```
+
+Réseau requis : api.openverse.org, upload.wikimedia.org, live.staticflickr.com.
+Sans compte, l'API limite le nombre de requêtes ; avec une clé, exporter `OPENVERSE_TOKEN`.
+Toujours vérifier la page source de l'image avant publication.
