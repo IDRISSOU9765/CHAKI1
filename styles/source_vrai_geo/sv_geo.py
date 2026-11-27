@@ -217,13 +217,13 @@ def wrap_rich(d, text, font, maxw):
     return lines + [cur]
 
 
-def card(header, date, body, foot, body_size=46, with_photo=False, mono_tag=None):
+def card(header, date, body, foot, body_size=46, with_photo=False, mono_tag=None, kicker=None):
     CWD = 900
     tmp = Image.new("RGB", (10, 10)); td = ImageDraw.Draw(tmp)
     fb = F(SERIF, body_size)
     lines = wrap_rich(td, body, fb, CWD - 80) if body else []
     lh = int(body_size * 1.28)
-    hh = 70 + (320 if with_photo else 0) + len(lines) * lh + (70 if mono_tag else 0) + 90
+    hh = 70 + (52 if kicker else 0) + (320 if with_photo else 0) + len(lines) * lh + (70 if mono_tag and not with_photo else 0) + 90
     im = Image.new("RGBA", (CWD, hh), PAPER + (255,))
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, CWD, 62), fill=(14, 14, 18))
@@ -232,6 +232,9 @@ def card(header, date, body, foot, body_size=46, with_photo=False, mono_tag=None
     if date:
         f = F(MONO, 22); d.text((CWD - d.textlength(date, font=f) - 22, 20), date, font=f, fill=(200, 200, 205))
     y = 90
+    if kicker:  # petite étiquette rouge : type d'information · statut
+        d.text((40, 84), kicker, font=F(MONO, 22), fill=RED)
+        y += 52
     if with_photo:
         im.paste(photo_sq, (40, y)); d.rectangle((40, y, 340, y + 300), outline=(30, 30, 30), width=2)
         d.text((370, y + 30), "Jordan Bardella", font=F(SANS, 44), fill=INK)
@@ -258,36 +261,62 @@ def card(header, date, body, foot, body_size=46, with_photo=False, mono_tag=None
 CARDS = [  # (début, fin, image)
     (T["date"], T["conv"], card("LE MONDE · MEDIAPART", "26 NOV 2026",
         "Les deux médias publient [[de nouveaux extraits]] d'une conversation attribuée à Jordan Bardella.",
-        "Résumé SOURCE VRAI · d'après franceinfo/AFP et RTS")),
+        "Résumé SOURCE VRAI · d'après franceinfo/AFP et RTS", kicker="RÉVÉLATION · PARIS")),
     (T["conv"], T["attrib"], card("CONVERSATION FACEBOOK", "2013",
         "Une conversation Messenger de 2013, [[certifiée par un huissier]].",
-        "Selon Le Monde et Mediapart · via franceinfo/AFP", 52)),
-    (T["attrib"], T["lead"], card("PORTRAIT", "", "", CREDIT, with_photo=True, mono_tag="17 ANS EN 2013")),
+        "Selon Le Monde et Mediapart · via franceinfo/AFP", 52, kicker="DOCUMENT · CERTIFIÉ PAR HUISSIER")),
+    (T["attrib"], T["lead"], card("PORTRAIT", "", "", CREDIT, with_photo=True, mono_tag="17 ANS EN 2013", kicker="PERSONNALITÉ MISE EN CAUSE")),
     (T["lead"] + 0.6, T["sept"], card("MESSAGE ATTRIBUÉ", "2013",
         "« [[Ce sont les sionistes qui sont à la tête des banques]] »",
-        "Cité par Le Monde et Mediapart · attribution contestée", 58)),
+        "Cité par Le Monde et Mediapart · attribution contestée", 58, kicker="MESSAGE ATTRIBUÉ · CONTESTÉ")),
     (T["sept"], T["source"], card("CHRONOLOGIE", "2026",
         "[[28 septembre]] : première enquête de Mediapart. [[26 novembre]] : nouveaux extraits publiés avec Le Monde.",
-        "D'après la RTS, 26 nov. 2026")),
+        "D'après la RTS, 26 nov. 2026", kicker="CHRONOLOGIE · 2 ENQUÊTES")),
     (T["source"], T["m19"], card("LA SOURCE", "",
         "[[Un ancien camarade de lycée]] accepte la publication de nouveaux extraits.",
-        "Selon Mediapart · via la RTS", 50)),
+        "Selon Mediapart · via la RTS", 50, kicker="TÉMOIGNAGE · SELON MEDIAPART")),
     (T["m19"], T["cont"], card("LE MONDE", "26 NOV 2026",
         "[[19 éléments concordants]] entre ces messages et ses déclarations publiques, ses tweets et ses livres.",
-        "Analyse du Monde, citée par la RTS", 48)),
-    (T["cont"], T["rep"], card("SA RÉPONSE", "", "", CREDIT, with_photo=True, mono_tag="CONTESTE ÊTRE L'AUTEUR")),
+        "Analyse du Monde, citée par la RTS", 48, kicker="ANALYSE DE PRESSE")),
+    (T["cont"], T["rep"], card("SA RÉPONSE", "", "", CREDIT, with_photo=True, mono_tag="CONTESTE ÊTRE L'AUTEUR", kicker="DÉMENTI")),
     (T["rep"], T["persec"], card("JORDAN BARDELLA", "26 NOV 2026",
         "« Ces propos ne correspondent [[ni à mes idées, ni à mes valeurs, ni à mes convictions]], hier comme aujourd'hui. »",
-        "Déclaration citée par franceinfo/AFP", 48)),
+        "Déclaration citée par franceinfo/AFP", 48, kicker="DÉCLARATION OFFICIELLE")),
     (T["persec"], T["pl"], card("JORDAN BARDELLA", "26 NOV 2026",
-        "Il dénonce « [[une entreprise de persécution]] ».", "Déclaration citée par franceinfo/AFP", 58)),
+        "Il dénonce « [[une entreprise de persécution]] ».", "Déclaration citée par franceinfo/AFP", 58, kicker="DÉCLARATION OFFICIELLE")),
     (T["pl"], END, card("PROCÉDURES", "",
         "Poursuites engagées pour [[faux, usage de faux et diffamation]]. Aucune décision de justice à ce jour.",
-        "Déclaration de J. Bardella sur X, citée par la RTS", 50)),
+        "Déclaration de J. Bardella sur X, citée par la RTS", 50, kicker="PROCÉDURE JUDICIAIRE · EN COURS")),
 ]
 
 logo = Image.open(LOGO).convert("RGB").resize((560, 560), Image.LANCZOS)
 lmask = Image.new("L", (560, 560), 0); ImageDraw.Draw(lmask).ellipse((4, 4, 556, 556), fill=255)
+
+
+TICKER = ("LE MONDE ET MEDIAPART PUBLIENT DE NOUVEAUX EXTRAITS DE MESSAGES DE 2013   •   "
+          "JORDAN BARDELLA CONTESTE FORMELLEMENT EN ÊTRE L'AUTEUR   •   "
+          "DES POURSUITES ENGAGÉES POUR FAUX, USAGE DE FAUX ET DIFFAMATION   •   "
+          "AUCUNE DÉCISION DE JUSTICE À CE JOUR   •   ")
+TY, TH = 1408, 64
+
+
+def ticker(im, t):
+    a = out((t - 0.6) / 0.4)
+    if a <= 0:
+        return
+    d = ImageDraw.Draw(im, "RGBA")
+    d.rectangle((0, TY, W, TY + TH), fill=(10, 10, 14, int(235 * a)))
+    f = F(SANS, 30)
+    tw = d.textlength(TICKER, font=f)
+    x = 200 - ((t * 150) % tw)  # défilement continu, 150 px/s
+    strip = Image.new("RGBA", (W, TH), (0, 0, 0, 0)); sd = ImageDraw.Draw(strip)
+    while x < W:
+        sd.text((x, 14), TICKER, font=f, fill=(255, 255, 255, int(255 * a)))
+        x += tw
+    im.paste(strip, (0, TY), strip)
+    d.rectangle((0, TY, 170, TY + TH), fill=RED + (int(255 * a),))
+    d.text((34, TY + 12), "INFO", font=F(SANS, 36), fill=(255, 255, 255, int(255 * a)))
+    d.polygon([(170, TY), (190, TY + TH // 2), (170, TY + TH)], fill=RED + (int(255 * a),))
 
 
 def render(t):
@@ -310,6 +339,8 @@ def render(t):
             y = int(H * 0.56 - c.height / 2 + (1 - a) * 40)
             cc = c.copy(); cc.putalpha(int(255 * a))
             im.paste(cc, ((W - c.width) // 2, y), cc)
+    if t < END:
+        ticker(im, t)
     if t >= END:  # carton final SOURCE VRAI
         a = out((t - END) / 0.5)
         layer = Image.new("RGBA", (W, H), (0, 0, 0, int(170 * a)))
