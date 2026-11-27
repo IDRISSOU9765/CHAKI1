@@ -1,0 +1,11 @@
+{impact} {img:p_portrait.png} Le président du Rassemblement national face à de nouvelles révélations.
+{img:c_date.png} Ce jeudi 26 novembre, Le Monde et Mediapart publient de nouveaux extraits
+{img:c_huissier.png} d'une conversation Facebook de 2013, certifiée par un huissier. Des messages qu'ils attribuent à Jordan Bardella, alors âgé de 17 ans.
+{img:c_quote.png} On peut y lire, selon ces médias : ce sont les sionistes qui sont à la tête des banques.
+{img:c_sept.png} Fin septembre, Mediapart avait déjà révélé des propos similaires.
+{img:c_source.png} Cette fois, c'est l'ancien camarade de lycée qui les avait reçus qui accepte de publier de nouveaux extraits.
+{img:c_19.png} Le Monde affirme avoir relevé 19 éléments concordants avec les déclarations publiques et les livres de Jordan Bardella.
+{img:p_portrait.png} Le président du RN conteste formellement en être l'auteur.
+{img:c_reponse.png} Ces propos ne correspondent ni à mes idées, ni à mes valeurs, ni à mes convictions, affirme-t-il.
+{img:c_persec.png} Il dénonce une entreprise de persécution.
+{img:c_plaintes.png} Des plaintes ont été déposées pour faux, usage de faux et diffamation.

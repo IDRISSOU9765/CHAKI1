@@ -21,7 +21,7 @@ import urllib.error
 import urllib.request
 
 API = "https://api.openverse.org/v1/images/"
-UA = "faceless-video-openverse/1.0"
+UA = "faceless-video-openverse/1.0 (outil de reportage; images sous licence libre)"
 LICENSE_NAMES = {"by": "CC BY", "by-sa": "CC BY-SA", "by-nd": "CC BY-ND", "by-nc": "CC BY-NC",
                  "by-nc-sa": "CC BY-NC-SA", "by-nc-nd": "CC BY-NC-ND", "cc0": "CC0", "pdm": "Domaine public"}
 
@@ -41,10 +41,12 @@ def get(url, binary=False, tries=5):
             if e.code != 429 or k == tries - 1:  # 429 = trop de requêtes : on patiente puis on réessaie
                 raise
             wait = int(e.headers.get("Retry-After") or 0) or 5 * 2 ** k
-            if wait > 120:  # quota anonyme épuisé pour plusieurs heures : inutile d'attendre
+            if not url.startswith(API):  # hébergeur de l'image (Wikimedia, Flickr) : courte pause puis nouvel essai
+                wait = min(wait, 10 * (k + 1))
+            elif wait > 120:  # quota anonyme Openverse épuisé pour longtemps : inutile d'attendre
                 raise RuntimeError(f"quota anonyme Openverse épuisé (réessayer dans {wait // 3600} h {wait % 3600 // 60} min, "
                                    "ou utiliser une clé : variable OPENVERSE_TOKEN)") from e
-            print(f"    limite de requêtes Openverse, nouvel essai dans {wait} s…")
+            print(f"    limite de requêtes ({urllib.parse.urlparse(url).netloc}), nouvel essai dans {wait} s…")
             time.sleep(wait)
 
 

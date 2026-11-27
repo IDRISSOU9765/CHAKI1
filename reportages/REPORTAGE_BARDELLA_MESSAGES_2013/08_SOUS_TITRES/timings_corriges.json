@@ -1,0 +1,1052 @@
+[
+ {
+  "text": "Le",
+  "start": 0.0,
+  "end": 0.16,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "président",
+  "start": 0.16,
+  "end": 0.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "du",
+  "start": 0.58,
+  "end": 0.76,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Rassemblement",
+  "start": 0.76,
+  "end": 1.34,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "national",
+  "start": 1.34,
+  "end": 1.72,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "face",
+  "start": 1.72,
+  "end": 2.28,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 2.28,
+  "end": 2.48,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 2.48,
+  "end": 2.56,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "nouvelles",
+  "start": 2.56,
+  "end": 2.86,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "révélations",
+  "start": 2.86,
+  "end": 3.48,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Ce",
+  "start": 4.08,
+  "end": 4.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "jeudi",
+  "start": 4.3,
+  "end": 4.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "26",
+  "start": 4.58,
+  "end": 4.92,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "novembre",
+  "start": 4.92,
+  "end": 5.44,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "Le",
+  "start": 5.74,
+  "end": 5.86,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Monde",
+  "start": 5.86,
+  "end": 6.18,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 6.18,
+  "end": 6.38,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Mediapart",
+  "start": 6.38,
+  "end": 6.96,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "publient",
+  "start": 6.96,
+  "end": 7.46,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 7.46,
+  "end": 7.56,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "nouveaux",
+  "start": 7.56,
+  "end": 7.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "extraits",
+  "start": 7.82,
+  "end": 8.36,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "d'une",
+  "start": 8.36,
+  "end": 8.54,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "conversation",
+  "start": 8.54,
+  "end": 8.92,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Facebook",
+  "start": 8.92,
+  "end": 9.56,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 9.56,
+  "end": 9.74,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "2013",
+  "start": 9.74,
+  "end": 10.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "certifiée",
+  "start": 10.3,
+  "end": 11.28,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "par",
+  "start": 11.28,
+  "end": 11.46,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "un",
+  "start": 11.46,
+  "end": 11.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "huissier",
+  "start": 11.58,
+  "end": 12.0,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "des",
+  "start": 12.6,
+  "end": 12.76,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "messages",
+  "start": 12.76,
+  "end": 13.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "qu'ils",
+  "start": 13.06,
+  "end": 13.4,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "attribuent",
+  "start": 13.4,
+  "end": 13.9,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 13.9,
+  "end": 14.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Jordan",
+  "start": 14.06,
+  "end": 14.34,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Bardella",
+  "start": 14.34,
+  "end": 14.84,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "alors",
+  "start": 15.2,
+  "end": 15.36,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "âgé",
+  "start": 15.36,
+  "end": 15.64,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 15.64,
+  "end": 15.78,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "17",
+  "start": 15.78,
+  "end": 16.08,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ans",
+  "start": 16.08,
+  "end": 16.36,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "On",
+  "start": 16.92,
+  "end": 17.04,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "peut",
+  "start": 17.04,
+  "end": 17.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "y",
+  "start": 17.2,
+  "end": 17.36,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "lire",
+  "start": 17.36,
+  "end": 17.64,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "selon",
+  "start": 17.8,
+  "end": 17.9,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ces",
+  "start": 17.9,
+  "end": 18.1,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "médias",
+  "start": 18.1,
+  "end": 18.46,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "Ce",
+  "start": 19.1,
+  "end": 19.1,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "sont",
+  "start": 19.1,
+  "end": 19.32,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 19.32,
+  "end": 19.44,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "sionistes",
+  "start": 19.44,
+  "end": 19.98,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "qui",
+  "start": 19.98,
+  "end": 20.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "sont",
+  "start": 20.22,
+  "end": 20.4,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 20.4,
+  "end": 20.54,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "la",
+  "start": 20.54,
+  "end": 20.64,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "tête",
+  "start": 20.64,
+  "end": 20.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "des",
+  "start": 20.82,
+  "end": 21.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "banques",
+  "start": 21.06,
+  "end": 21.44,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "Fin",
+  "start": 22.12,
+  "end": 22.34,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "septembre",
+  "start": 22.34,
+  "end": 22.9,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "Mediapart",
+  "start": 23.1,
+  "end": 23.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "avait",
+  "start": 23.58,
+  "end": 23.8,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "déjà",
+  "start": 23.8,
+  "end": 24.12,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "révélé",
+  "start": 24.12,
+  "end": 24.46,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "des",
+  "start": 24.46,
+  "end": 24.62,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "propos",
+  "start": 24.62,
+  "end": 24.86,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "similaires",
+  "start": 24.86,
+  "end": 25.5,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Cette",
+  "start": 25.92,
+  "end": 26.16,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "fois",
+  "start": 26.16,
+  "end": 26.42,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "c'est",
+  "start": 26.68,
+  "end": 26.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'ancien",
+  "start": 26.82,
+  "end": 27.18,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "camarade",
+  "start": 27.18,
+  "end": 27.6,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 27.6,
+  "end": 27.76,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "lycée",
+  "start": 27.76,
+  "end": 28.06,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "qui",
+  "start": 28.06,
+  "end": 28.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 28.22,
+  "end": 28.36,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "avait",
+  "start": 28.36,
+  "end": 28.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "reçus",
+  "start": 28.58,
+  "end": 29.0,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "qui",
+  "start": 29.0,
+  "end": 29.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "accepte",
+  "start": 29.22,
+  "end": 29.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 29.82,
+  "end": 29.96,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "publier",
+  "start": 29.96,
+  "end": 30.4,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 30.4,
+  "end": 30.54,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "nouveaux",
+  "start": 30.54,
+  "end": 30.78,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "extraits",
+  "start": 30.78,
+  "end": 31.3,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Le",
+  "start": 31.8,
+  "end": 32.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Monde",
+  "start": 32.0,
+  "end": 32.3,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "affirme",
+  "start": 32.3,
+  "end": 32.82,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "avoir",
+  "start": 32.82,
+  "end": 32.94,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "relevé",
+  "start": 32.94,
+  "end": 33.46,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "19",
+  "start": 33.46,
+  "end": 33.98,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "éléments",
+  "start": 33.98,
+  "end": 34.24,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "concordants",
+  "start": 34.24,
+  "end": 35.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "avec",
+  "start": 35.0,
+  "end": 35.24,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 35.24,
+  "end": 35.42,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "déclarations",
+  "start": 35.42,
+  "end": 35.96,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "publiques",
+  "start": 35.96,
+  "end": 36.56,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 36.56,
+  "end": 36.68,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "les",
+  "start": 36.68,
+  "end": 36.8,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "livres",
+  "start": 36.8,
+  "end": 37.08,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 37.08,
+  "end": 37.28,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Jordan",
+  "start": 37.28,
+  "end": 37.56,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "Bardella",
+  "start": 37.56,
+  "end": 38.02,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Le",
+  "start": 38.6,
+  "end": 38.76,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "président",
+  "start": 38.76,
+  "end": 39.1,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "du",
+  "start": 39.1,
+  "end": 39.32,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "RN",
+  "start": 39.32,
+  "end": 39.9,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "conteste",
+  "start": 39.9,
+  "end": 40.34,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "formellement",
+  "start": 40.34,
+  "end": 41.08,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "en",
+  "start": 41.08,
+  "end": 41.26,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "être",
+  "start": 41.26,
+  "end": 41.42,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "l'auteur",
+  "start": 41.42,
+  "end": 41.8,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Ces",
+  "start": 42.44,
+  "end": 42.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "propos",
+  "start": 42.58,
+  "end": 42.86,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ne",
+  "start": 42.86,
+  "end": 43.08,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "correspondent",
+  "start": 43.08,
+  "end": 43.48,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ni",
+  "start": 43.48,
+  "end": 44.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 44.0,
+  "end": 44.12,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "mes",
+  "start": 44.12,
+  "end": 44.22,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "idées",
+  "start": 44.22,
+  "end": 44.68,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "ni",
+  "start": 44.92,
+  "end": 45.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 45.0,
+  "end": 45.12,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "mes",
+  "start": 45.12,
+  "end": 45.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "valeurs",
+  "start": 45.2,
+  "end": 45.66,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "ni",
+  "start": 45.94,
+  "end": 46.0,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "à",
+  "start": 46.0,
+  "end": 46.08,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "mes",
+  "start": 46.08,
+  "end": 46.18,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "convictions",
+  "start": 46.18,
+  "end": 46.66,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "affirme-t-il",
+  "start": 46.9,
+  "end": 47.54,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Il",
+  "start": 48.06,
+  "end": 48.2,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "dénonce",
+  "start": 48.2,
+  "end": 48.66,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "une",
+  "start": 48.66,
+  "end": 48.86,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "entreprise",
+  "start": 48.86,
+  "end": 49.44,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 49.44,
+  "end": 49.58,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "persécution",
+  "start": 49.58,
+  "end": 50.28,
+  "forced": false,
+  "pause": 2.0
+ },
+ {
+  "text": "Des",
+  "start": 50.86,
+  "end": 51.04,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "plaintes",
+  "start": 51.04,
+  "end": 51.38,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "ont",
+  "start": 51.38,
+  "end": 51.46,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "été",
+  "start": 51.46,
+  "end": 51.66,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "déposées",
+  "start": 51.66,
+  "end": 52.12,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "pour",
+  "start": 52.12,
+  "end": 52.28,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "faux",
+  "start": 52.28,
+  "end": 52.62,
+  "forced": false,
+  "pause": 1.0
+ },
+ {
+  "text": "usage",
+  "start": 52.92,
+  "end": 53.16,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "de",
+  "start": 53.16,
+  "end": 53.36,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "faux",
+  "start": 53.36,
+  "end": 53.6,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "et",
+  "start": 53.6,
+  "end": 53.88,
+  "forced": false,
+  "pause": 0.0
+ },
+ {
+  "text": "diffamation",
+  "start": 53.88,
+  "end": 54.36,
+  "forced": false,
+  "pause": 2.0
+ }
+]

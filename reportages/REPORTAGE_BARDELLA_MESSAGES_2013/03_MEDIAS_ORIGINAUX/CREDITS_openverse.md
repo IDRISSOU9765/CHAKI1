@@ -1,0 +1,3 @@
+- `jordan-bardella-cropped_aa35fd9d.jpg` : « Jordan Bardella (cropped) » — European Parliament from EU — CC BY 4.0 — https://commons.wikimedia.org/w/index.php?curid=121871103
+- `con-santiago-abascal-y-jordan-bardella-e_a6822d6e.jpg` : « Con Santiago Abascal y Jordan Bardella en El gran Casino de Madrid 13·10·2026 » — VOX España — CC0 1.0 — https://www.flickr.com/photos/140703387@N02/55585727602
+- `jordan-bardella---strasbourg-european-pa_7cbf470f.jpg` : « Jordan Bardella - Strasbourg European Parliament September 2022 (Cropped) » — Raphael ATTAL @BootEXE — CC BY-SA 4.0 — https://commons.wikimedia.org/w/index.php?curid=149267967
