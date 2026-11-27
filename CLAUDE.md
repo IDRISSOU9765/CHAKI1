@@ -28,3 +28,11 @@ Points non négociables :
 - **Dossiers** : REPORTAGE_<SUJET>/01_RECHERCHE_SOURCES … 09_EXPORTS.
 
 Outil de rendu disponible dans ce dépôt : `faceless-video/faceless.py` (voir son README), plus les skills de `.claude/skills/`.
+
+## Reportages en cours / de référence
+
+- `reportages/REPORTAGE_OR_RDC/` — L'or congolais entre dans les coffres de l'État (dossier A–E complet, voix/montage/export à faire).
+  Modèle de référence pour la forme d'un dossier de production (tableau faits/statut, script minuté, storyboard 18 plans,
+  médias et droits, textes à l'écran, plan sonore, DA, checklist).
+- `reportages/REPORTAGE_GREVE_17_NOVEMBRE/` — grève contre la vie chère (livré).
+- `reportages/REACTION_MACRON_INTERET_FRANCE/` — vidéo de réaction (livrée ; date et auteur du commentaire à confirmer).
