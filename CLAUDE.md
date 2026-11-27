@@ -29,7 +29,7 @@ Points non négociables :
 
 Outil de rendu disponible dans ce dépôt : `faceless-video/faceless.py` (voir son README), plus les skills de `.claude/skills/`.
 
-**Identité de la chaîne : SOURCE VRAI** (logo `styles/source_vrai_geo/logo_source_vrai.png`). Style de montage de référence validé :
+**Identité de la chaîne : SOURCE VRAI** (logo `styles/source_vrai_geo/logo_source_vrai.png`). Style de montage **validé par la production le 27/11/2026, à utiliser systématiquement** :
 `styles/source_vrai_geo/` (survol satellite + cartes de presse + sous-titres en haut). À utiliser par défaut.
 
 ## Reportages en cours / de référence
