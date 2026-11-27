@@ -16,3 +16,9 @@ Articles lus en entier : franceinfo avec AFP (26/11/2026 07:27, maj 12:25) ; RTS
 
 Paternité contestée ; aucune décision de justice. Voix off : la phrase finale (« que dira la justice ? ») n'a pas été générée → carton final sans voix.
 Médias : 1 photo Wikimedia Commons (European Parliament, CC BY 4.0) créditée à l'écran ; photo souriante écartée (connotation) ; photo de Madrid écartée (montre S. Abascal).
+
+## Version 2 (style « JT moderne », 27/11/2026)
+Plein écran, rendu image par image (`09_EXPORTS/jt_moderne.py`) : photo plein cadre avec push-in, date géante,
+coupure de presse + tampon « certifiée par huissier », citations mot à mot calées sur la voix (sous-titres coupés
+pendant ces plans), frise chronologique, compteur 19, bulles de conversation schématiques (étiquetées « Illustration »),
+plaintes qui tombent une à une, carton final. Sons earshot : impact, whoosh, tampon, pops.
