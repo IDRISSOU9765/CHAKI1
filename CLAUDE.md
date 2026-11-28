@@ -40,3 +40,4 @@ Outil de rendu disponible dans ce dépôt : `faceless-video/faceless.py` (voir s
 - `reportages/REPORTAGE_GREVE_17_NOVEMBRE/` — grève contre la vie chère (livré).
 - `reportages/REACTION_MACRON_INTERET_FRANCE/` — vidéo de réaction (livrée ; date et auteur du commentaire à confirmer).
 - `reportages/REPORTAGE_BARDELLA_MESSAGES_2013/` — accusations contestées, sujet sensible (livré le 27/11/2026).
+- `reportages/REPORTAGE_AES_NUMERIQUE_POSTE/` — convention numérique et postale AES (livré le 28/11/2026, style SOURCE VRAI Sahel).

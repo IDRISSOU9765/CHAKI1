@@ -1,0 +1,1402 @@
+[
+{
+"text": "Le",
+"start": 0.0,
+"end": 0.18,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "Burkina",
+"start": 0.18,
+"end": 0.56,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "Faso",
+"start": 0.56,
+"end": 1.0,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "le",
+"start": 1.28,
+"end": 1.4,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "Mali",
+"start": 1.4,
+"end": 1.72,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "et",
+"start": 1.72,
+"end": 1.98,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "le",
+"start": 1.98,
+"end": 2.1,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "Niger",
+"start": 2.1,
+"end": 2.36,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "veulent",
+"start": 2.36,
+"end": 2.9,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "effacer",
+"start": 2.9,
+"end": 3.36,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "leurs",
+"start": 3.36,
+"end": 3.56,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "frontières",
+"start": 3.56,
+"end": 4.04,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "numériques",
+"start": 4.42,
+"end": 5.1,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "et",
+"start": 5.1,
+"end": 5.36,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "postales",
+"start": 5.36,
+"end": 5.84,
+"forced": false,
+"pause": 2.0,
+"kind": "voice"
+},
+{
+"text": "Ce",
+"start": 6.34,
+"end": 6.58,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "vendredi",
+"start": 6.58,
+"end": 6.94,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "27",
+"start": 6.94,
+"end": 7.28,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "novembre",
+"start": 7.28,
+"end": 7.92,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "à",
+"start": 8.06,
+"end": 8.1,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "Ouagadougou",
+"start": 8.1,
+"end": 8.62,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "les",
+"start": 9.0,
+"end": 9.14,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "ministres",
+"start": 9.14,
+"end": 9.54,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "des",
+"start": 9.54,
+"end": 9.68,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "trois",
+"start": 9.68,
+"end": 9.92,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "pays",
+"start": 9.92,
+"end": 10.2,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "de",
+"start": 10.2,
+"end": 10.36,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "l'Alliance",
+"start": 10.36,
+"end": 10.7,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "des",
+"start": 10.7,
+"end": 10.9,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "États",
+"start": 10.9,
+"end": 11.16,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "du",
+"start": 11.16,
+"end": 11.32,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "Sahel",
+"start": 11.32,
+"end": 11.72,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "se",
+"start": 11.72,
+"end": 11.96,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "sont",
+"start": 11.96,
+"end": 12.16,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "réunis",
+"start": 12.16,
+"end": 12.62,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "autour",
+"start": 12.62,
+"end": 12.9,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "d'une",
+"start": 12.9,
+"end": 13.16,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "convention",
+"start": 13.16,
+"end": 13.54,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "cadre",
+"start": 13.54,
+"end": 14.0,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "de",
+"start": 14.0,
+"end": 14.24,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "coopération",
+"start": 14.24,
+"end": 14.92,
+"forced": false,
+"pause": 2.0,
+"kind": "voice"
+},
+{
+"text": "Selon",
+"start": 15.36,
+"end": 15.7,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "le",
+"start": 15.7,
+"end": 15.82,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "gouvernement",
+"start": 15.82,
+"end": 16.1,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "burkinabè",
+"start": 16.68,
+"end": 16.9,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "le",
+"start": 17.28,
+"end": 17.4,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "texte",
+"start": 17.4,
+"end": 17.8,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "a",
+"start": 17.8,
+"end": 17.9,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "été",
+"start": 17.9,
+"end": 18.08,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "signé",
+"start": 18.08,
+"end": 18.54,
+"forced": false,
+"pause": 2.0,
+"kind": "voice"
+},
+{
+"text": "Côté",
+"start": 19.02,
+"end": 19.26,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "numérique",
+"start": 19.26,
+"end": 19.68,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "partage",
+"start": 20.16,
+"end": 20.56,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "des",
+"start": 20.56,
+"end": 20.7,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "infrastructures",
+"start": 20.7,
+"end": 21.44,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "cyber-sécurité",
+"start": 21.82,
+"end": 22.66,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "intelligence",
+"start": 23.04,
+"end": 23.44,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "artificielle",
+"start": 23.44,
+"end": 24.2,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "et",
+"start": 24.2,
+"end": 24.44,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "formation",
+"start": 24.44,
+"end": 24.78,
+"forced": false,
+"pause": 2.0,
+"kind": "voice"
+},
+{
+"text": "Côté",
+"start": 25.48,
+"end": 25.68,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "postal",
+"start": 25.68,
+"end": 26.14,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "la",
+"start": 26.58,
+"end": 26.66,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "plateforme",
+"start": 26.66,
+"end": 27.1,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "de",
+"start": 27.1,
+"end": 27.24,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "transfert",
+"start": 27.24,
+"end": 27.66,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "d'argent",
+"start": 27.66,
+"end": 28.0,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "PosTransfer",
+"start": 28.0,
+"end": 28.86,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "l'interconnexion",
+"start": 28.86,
+"end": 30.02,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "des",
+"start": 30.02,
+"end": 30.12,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "réseaux",
+"start": 30.12,
+"end": 30.52,
+"forced": false,
+"pause": 1.0,
+"kind": "voice"
+},
+{
+"text": "le",
+"start": 30.74,
+"end": 30.8,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "commerce",
+"start": 30.8,
+"end": 31.1,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "électronique",
+"start": 31.1,
+"end": 31.86,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "et",
+"start": 31.86,
+"end": 32.34,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "des",
+"start": 32.34,
+"end": 32.48,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "timbres",
+"start": 32.48,
+"end": 32.78,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "communs",
+"start": 32.78,
+"end": 33.26,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "à",
+"start": 33.26,
+"end": 33.36,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "AES",
+"start": 33.36,
+"end": 33.8,
+"forced": false,
+"pause": 2.0,
+"kind": "voice"
+},
+{
+"text": "C'est-à-dire",
+"start": 34.25,
+"end": 34.59,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "qu'il",
+"start": 34.59,
+"end": 34.77,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "n'y",
+"start": 34.77,
+"end": 34.93,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "aura",
+"start": 34.93,
+"end": 34.93,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "plus",
+"start": 34.93,
+"end": 35.09,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "de",
+"start": 35.09,
+"end": 35.23,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "frontières",
+"start": 35.23,
+"end": 35.69,
+"forced": false,
+"pause": 2.0,
+"kind": "sot1"
+},
+{
+"text": "les",
+"start": 36.21,
+"end": 36.47,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "plateformes",
+"start": 36.47,
+"end": 36.89,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "de",
+"start": 36.89,
+"end": 37.05,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "trois",
+"start": 37.05,
+"end": 37.27,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "postes",
+"start": 37.27,
+"end": 37.51,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "seront",
+"start": 37.51,
+"end": 37.63,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "connectées",
+"start": 37.63,
+"end": 38.23,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "et",
+"start": 38.23,
+"end": 38.769999999999996,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "tout",
+"start": 38.769999999999996,
+"end": 39.05,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "sera",
+"start": 39.05,
+"end": 39.269999999999996,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "fait",
+"start": 39.269999999999996,
+"end": 39.51,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "dans",
+"start": 39.51,
+"end": 39.67,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "le",
+"start": 39.67,
+"end": 39.81,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "cadre",
+"start": 39.81,
+"end": 40.07,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "confédéral",
+"start": 40.07,
+"end": 41.769999999999996,
+"forced": false,
+"pause": 1.0,
+"kind": "sot1"
+},
+{
+"text": "afin",
+"start": 42.11,
+"end": 42.37,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "qu'on",
+"start": 42.37,
+"end": 42.99,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "ne",
+"start": 42.99,
+"end": 43.13,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "sente",
+"start": 43.13,
+"end": 43.230000000000004,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "plus",
+"start": 43.230000000000004,
+"end": 43.45,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "les",
+"start": 43.45,
+"end": 43.61,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "frontières",
+"start": 43.61,
+"end": 44.01,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "tracées",
+"start": 44.01,
+"end": 45.65,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "par",
+"start": 45.65,
+"end": 45.85,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "la",
+"start": 45.85,
+"end": 45.99,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "colonisation",
+"start": 45.99,
+"end": 46.43,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "dans",
+"start": 46.43,
+"end": 47.31,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "le",
+"start": 47.31,
+"end": 47.45,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "domaine",
+"start": 47.45,
+"end": 47.71,
+"forced": false,
+"pause": 0.0,
+"kind": "sot1"
+},
+{
+"text": "postal",
+"start": 47.71,
+"end": 48.25,
+"forced": false,
+"pause": 2.0,
+"kind": "sot1"
+},
+{
+"text": "Les",
+"start": 48.52,
+"end": 48.68,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "trois",
+"start": 48.68,
+"end": 48.88,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "pays",
+"start": 48.88,
+"end": 49.160000000000004,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "veulent",
+"start": 49.160000000000004,
+"end": 49.42,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "aussi",
+"start": 49.42,
+"end": 49.72,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "négocier",
+"start": 49.72,
+"end": 50.22,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "ensemble",
+"start": 50.22,
+"end": 50.7,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "avec",
+"start": 50.7,
+"end": 50.980000000000004,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "les",
+"start": 50.980000000000004,
+"end": 51.160000000000004,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "géants",
+"start": 51.160000000000004,
+"end": 51.4,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "du",
+"start": 51.4,
+"end": 51.5,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "secteur",
+"start": 51.5,
+"end": 52.0,
+"forced": false,
+"pause": 2.0,
+"kind": "voice"
+},
+{
+"text": "pour",
+"start": 52.330000000000005,
+"end": 52.61,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "pouvoir",
+"start": 52.61,
+"end": 52.970000000000006,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "négocier",
+"start": 52.970000000000006,
+"end": 53.690000000000005,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "ensemble",
+"start": 53.690000000000005,
+"end": 54.25,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "certaines",
+"start": 54.25,
+"end": 55.35,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "conventions",
+"start": 55.35,
+"end": 56.03,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "avec",
+"start": 56.03,
+"end": 56.93,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "des",
+"start": 56.93,
+"end": 57.85,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "multinationales",
+"start": 57.85,
+"end": 59.77,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "ou",
+"start": 59.77,
+"end": 60.03,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "internationales",
+"start": 60.03,
+"end": 61.410000000000004,
+"forced": false,
+"pause": 1.0,
+"kind": "sot2"
+},
+{
+"text": "tels",
+"start": 61.410000000000004,
+"end": 61.63,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "que",
+"start": 61.63,
+"end": 61.730000000000004,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "Starlink",
+"start": 61.730000000000004,
+"end": 62.27,
+"forced": false,
+"pause": 1.0,
+"kind": "sot2"
+},
+{
+"text": "pour",
+"start": 62.470000000000006,
+"end": 62.77,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "pouvoir",
+"start": 62.77,
+"end": 63.190000000000005,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "signer",
+"start": 63.190000000000005,
+"end": 63.93,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "des",
+"start": 63.93,
+"end": 64.01,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "conventions",
+"start": 64.01,
+"end": 64.49000000000001,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "qui",
+"start": 64.49000000000001,
+"end": 64.71000000000001,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "soient",
+"start": 64.71000000000001,
+"end": 64.97,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "en",
+"start": 64.97,
+"end": 65.09,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "faveur",
+"start": 65.09,
+"end": 65.67,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "de",
+"start": 65.67,
+"end": 66.17,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "nos",
+"start": 66.17,
+"end": 66.31,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "pays",
+"start": 66.31,
+"end": 66.67,
+"forced": false,
+"pause": 0.0,
+"kind": "sot2"
+},
+{
+"text": "Un",
+"start": 66.85,
+"end": 66.99,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "comité",
+"start": 66.99,
+"end": 67.33,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "technique",
+"start": 67.33,
+"end": 67.63,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "AES",
+"start": 67.63,
+"end": 68.35,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "suivra",
+"start": 68.35,
+"end": 68.85,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "la",
+"start": 68.85,
+"end": 68.94999999999999,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "mise",
+"start": 68.94999999999999,
+"end": 69.11,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "en",
+"start": 69.11,
+"end": 69.21,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "œuvre",
+"start": 69.21,
+"end": 69.53,
+"forced": false,
+"pause": 2.0,
+"kind": "voice"
+},
+{
+"text": "Reste",
+"start": 69.87,
+"end": 70.16999999999999,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "à",
+"start": 70.16999999999999,
+"end": 70.28999999999999,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "voir",
+"start": 70.28999999999999,
+"end": 70.49,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "quand",
+"start": 70.49,
+"end": 70.87,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "ces",
+"start": 70.87,
+"end": 71.09,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "projets",
+"start": 71.09,
+"end": 71.43,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "changeront",
+"start": 71.43,
+"end": 71.94999999999999,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "le",
+"start": 71.94999999999999,
+"end": 72.05,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "quotidien",
+"start": 72.05,
+"end": 72.49,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "des",
+"start": 72.49,
+"end": 72.57,
+"forced": false,
+"pause": 0.0,
+"kind": "voice"
+},
+{
+"text": "populations",
+"start": 72.57,
+"end": 72.99,
+"forced": false,
+"pause": 2.0,
+"kind": "voice"
+}
+]

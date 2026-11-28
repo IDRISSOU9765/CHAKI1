@@ -1,0 +1,35 @@
+{
+ "timeline": [
+  {
+   "kind": "voice",
+   "start": 0.0,
+   "end": 34.25,
+   "src_start": 0.0
+  },
+  {
+   "kind": "sot1",
+   "start": 34.25,
+   "end": 48.4,
+   "src_start": 0.0
+  },
+  {
+   "kind": "voice",
+   "start": 48.4,
+   "end": 52.25,
+   "src_start": 34.3
+  },
+  {
+   "kind": "sot2",
+   "start": 52.25,
+   "end": 66.75,
+   "src_start": 46.3
+  },
+  {
+   "kind": "voice",
+   "start": 66.75,
+   "end": 73.38,
+   "src_start": 38.2
+  }
+ ],
+ "total_voice": 73.38
+}
