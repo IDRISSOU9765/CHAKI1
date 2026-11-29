@@ -41,3 +41,4 @@ Outil de rendu disponible dans ce dépôt : `faceless-video/faceless.py` (voir s
 - `reportages/REACTION_MACRON_INTERET_FRANCE/` — vidéo de réaction (livrée ; date et auteur du commentaire à confirmer).
 - `reportages/REPORTAGE_BARDELLA_MESSAGES_2013/` — accusations contestées, sujet sensible (livré le 27/11/2026).
 - `reportages/REPORTAGE_AES_NUMERIQUE_POSTE/` — convention numérique et postale AES (livré le 28/11/2026, style SOURCE VRAI Sahel).
+- `reportages/REPORTAGE_SEISME_LOS_ANGELES/` — séisme M5,0, torchage Chevron (livré le 29/11/2026).
